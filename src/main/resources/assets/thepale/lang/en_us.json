@@ -122,5 +122,7 @@
   "boon.thepale.heat_tolerance": "Heat Adapted",
   "boon.thepale.heat_tolerance.desc": "You overheat 15% slower (Cold Sweat).",
   "boon.thepale.long_potions": "Long Potions",
-  "boon.thepale.long_potions.desc": "Potions you drink last twice as long."
+  "boon.thepale.long_potions.desc": "Potions you drink last twice as long.",
+  "boon.thepale.deep_pockets": "Deep Pockets",
+  "boon.thepale.deep_pockets.desc": "+1 row of 9 slots under your inventory. Pickups go there when the inventory is full."
 }

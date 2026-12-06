@@ -105,5 +105,7 @@
   "boon.thepale.heat_tolerance": "Привычка к жаре",
   "boon.thepale.heat_tolerance.desc": "Перегреваешься на 15% медленнее (Cold Sweat).",
   "boon.thepale.long_potions": "Долгие зелья",
-  "boon.thepale.long_potions.desc": "Выпитые зелья действуют в два раза дольше."
+  "boon.thepale.long_potions.desc": "Выпитые зелья действуют в два раза дольше.",
+  "boon.thepale.deep_pockets": "Глубокие карманы",
+  "boon.thepale.deep_pockets.desc": "+1 ряд из 9 слотов под инвентарём. Туда же попадает подобранное, когда инвентарь полон."
 }

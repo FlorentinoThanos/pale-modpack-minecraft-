@@ -89,7 +89,10 @@ public final class BoonCommands {
             return 0;
         }
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "players");
-        players.forEach(player -> Boons.grant(player, boon));
+        players.forEach(player -> {
+            Boons.grant(player, boon);
+            Boons.sync(player);
+        });
         return players.size();
     }
 

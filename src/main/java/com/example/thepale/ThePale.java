@@ -73,6 +73,9 @@ public final class ThePale {
         NeoForge.EVENT_BUS.addListener(Boons::onClone);
         NeoForge.EVENT_BUS.addListener(BoonEffects::onDamage);
         NeoForge.EVENT_BUS.addListener(BoonEffects::onUseFinish);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.Pocket::onPickup);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.example.thepale.boons.Pocket::onDrops);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.Pocket::onClone);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, BoonEffects::onDeath);
     }
 

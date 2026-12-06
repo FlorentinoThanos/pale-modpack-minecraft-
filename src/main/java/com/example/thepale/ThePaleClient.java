@@ -47,6 +47,7 @@ public final class ThePaleClient {
         modBus.addListener(BoonClient::onRegisterKeys);
         NeoForge.EVENT_BUS.addListener(BoonClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(BoonClient::onLoggingOut);
+        NeoForge.EVENT_BUS.addListener(BoonClient::onContainerBackground);
 
         NeoForge.EVENT_BUS.addListener(PaleWallRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(PaleCloudSea::onRenderLevelStage);

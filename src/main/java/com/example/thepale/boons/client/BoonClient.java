@@ -59,9 +59,36 @@ public final class BoonClient {
         }
     }
 
+    /** The pocket rows' background, under the inventory screen. */
+    public static void onContainerBackground(net.neoforged.neoforge.client.event.ContainerScreenEvent.Render.Background event) {
+        if (!(event.getContainerScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen screen)) return;
+        int rows = com.example.thepale.boons.Pocket.clientRows;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (rows <= 0 || minecraft.player == null || minecraft.player.getAbilities().instabuild) return;
+        net.minecraft.client.gui.GuiGraphics graphics = event.getGuiGraphics();
+        int x = screen.getGuiLeft();
+        int y = screen.getGuiTop() + 166;
+        int width = 176;
+        int height = 12 + rows * 18;
+        graphics.fill(x, y, x + width, y + height, 0xFF000000);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFFC6C6C6);
+        graphics.fill(x + 1, y + 1, x + width - 2, y + 3, 0xFFFFFFFF);
+        graphics.fill(x + 1, y + 1, x + 3, y + height - 2, 0xFFFFFFFF);
+        graphics.fill(x + 3, y + height - 3, x + width - 1, y + height - 1, 0xFF555555);
+        graphics.fill(x + width - 3, y + 3, x + width - 1, y + height - 1, 0xFF555555);
+        for (int i = 0; i < rows * 9; i++) {
+            int sx = x + 7 + (i % 9) * 18;
+            int sy = y + 7 + (i / 9) * 18;
+            graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF373737);
+            graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
+            graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFF8B8B8B);
+        }
+    }
+
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         cards = List.of();
         more = 0;
+        com.example.thepale.boons.Pocket.clientRows = 0;
         openWhenFree = false;
     }
 }

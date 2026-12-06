@@ -41,6 +41,8 @@ public final class Boons {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ThePale.MOD_ID);
     public static final Supplier<AttachmentType<BoonData>> DATA = ATTACHMENTS.register("boons",
             () -> AttachmentType.builder(() -> new BoonData()).serialize(BoonData.CODEC).build());
+    public static final Supplier<AttachmentType<Pocket.Items>> POCKET = ATTACHMENTS.register("pocket",
+            () -> AttachmentType.serializable(Pocket.Items::new).build());
 
     private Boons() {}
 
@@ -87,9 +89,11 @@ public final class Boons {
             }
             data.offers().removeFirst();
         }
+        Pocket.spill(player);
         // A client without The Pale (or a fake player) gets nothing; the offer waits on the server.
         if (!(player instanceof net.neoforged.neoforge.common.util.FakePlayer)
                 && player.connection != null && player.connection.hasChannel(BoonPayloads.Offer.TYPE)) {
+            PacketDistributor.sendToPlayer(player, new BoonPayloads.State(Pocket.rows(player)));
             PacketDistributor.sendToPlayer(player, new BoonPayloads.Offer(cards, Math.max(0, data.offers().size() - 1)));
         }
     }

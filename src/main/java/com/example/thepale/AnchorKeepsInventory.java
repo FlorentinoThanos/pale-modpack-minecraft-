@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * player is dead loses nothing. Curios slots (Elytra Slot) are not part of the inventory and drop as usual.
  */
 public final class AnchorKeepsInventory {
-    private static final String KEY = "thepale_anchor_kept";
+    public static final String KEY = "thepale_anchor_kept";
 
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;

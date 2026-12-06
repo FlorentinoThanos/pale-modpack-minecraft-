@@ -40,6 +40,18 @@ public final class BoonPayloads {
         }
     }
 
+    /** What the client needs to know about its own boons: the pocket rows. */
+    public record State(int pocketRows) implements CustomPacketPayload {
+        public static final Type<State> TYPE = new Type<>(ThePale.id("boon_state"));
+        static final StreamCodec<RegistryFriendlyByteBuf, State> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, State::pocketRows, State::new);
+
+        @Override
+        public Type<State> type() {
+            return TYPE;
+        }
+    }
+
     public record Choose(String id) implements CustomPacketPayload {
         public static final Type<Choose> TYPE = new Type<>(ThePale.id("boon_choose"));
         static final StreamCodec<RegistryFriendlyByteBuf, Choose> STREAM_CODEC = StreamCodec.composite(
@@ -57,6 +69,7 @@ public final class BoonPayloads {
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1").optional();
         registrar.playToClient(Offer.TYPE, Offer.STREAM_CODEC, (payload, context) -> clientHandler.accept(payload));
+        registrar.playToClient(State.TYPE, State.STREAM_CODEC, (payload, context) -> Pocket.clientRows = payload.pocketRows());
         registrar.playToServer(Choose.TYPE, Choose.STREAM_CODEC, (payload, context) -> {
             ResourceLocation id = ResourceLocation.tryParse(payload.id());
             if (id != null && context.player() instanceof ServerPlayer player) {
