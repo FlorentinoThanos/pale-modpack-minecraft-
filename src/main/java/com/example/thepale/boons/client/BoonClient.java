@@ -59,8 +59,12 @@ public final class BoonClient {
         }
     }
 
-    /** The pocket rows' background, under the inventory screen. */
+    /** The pocket rows' background, under the inventory screen; the prometheum slot beside the beacon's. */
     public static void onContainerBackground(net.neoforged.neoforge.client.event.ContainerScreenEvent.Render.Background event) {
+        if (event.getContainerScreen() instanceof net.minecraft.client.gui.screens.inventory.BeaconScreen beacon) {
+            drawBeaconFuel(event.getGuiGraphics(), beacon);
+            return;
+        }
         if (!(event.getContainerScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen screen)) return;
         int rows = com.example.thepale.boons.Pocket.clientRows;
         Minecraft minecraft = Minecraft.getInstance();
@@ -83,6 +87,30 @@ public final class BoonClient {
             graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
             graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFF8B8B8B);
         }
+    }
+
+    private static void drawBeaconFuel(net.minecraft.client.gui.GuiGraphics graphics, net.minecraft.client.gui.screens.inventory.BeaconScreen screen) {
+        if (!(screen.getMenu() instanceof com.example.thepale.beacon.BeaconFuel.Menu menu)) return;
+        Minecraft minecraft = Minecraft.getInstance();
+        int x = screen.getGuiLeft() + 228;
+        int y = screen.getGuiTop() + 94;
+        int width = 100;
+        int height = 40;
+        graphics.fill(x, y, x + width, y + height, 0xFF000000);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFF212121);
+        int sx = x + 8;
+        int sy = y + 15;
+        graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF373737);
+        graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
+        graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFF8B8B8B);
+        graphics.drawString(minecraft.font, Component.translatable("screen.thepale.beacon.fuel"), x + 6, y + 4, 0xFFE0C8FF, false);
+        graphics.blit(x + 30, y + 15, 0, 18, 18, minecraft.getMobEffectTextures().get(com.example.thepale.beacon.Antigravity.EFFECT));
+        int hours = menu.thepale$hoursLeft();
+        Component left;
+        if (screen.getMenu().getLevels() < 4) left = Component.translatable("screen.thepale.beacon.needs_level");
+        else if (hours <= 0) left = Component.translatable("screen.thepale.beacon.empty");
+        else left = Component.translatable("screen.thepale.beacon.left", hours / 24, hours % 24);
+        graphics.drawString(minecraft.font, left, x + 51, y + 20, hours > 0 ? 0xFFFFFFFF : 0xFFAAAAAA, false);
     }
 
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {

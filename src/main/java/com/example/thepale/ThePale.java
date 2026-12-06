@@ -37,6 +37,8 @@ public final class ThePale {
         PaleWorldgen.register(modBus);
         ColossusRegistry.register(modBus);
         Boons.register(modBus);
+        com.example.thepale.beacon.Antigravity.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.beacon.Antigravity::onPlayerTick);
 
         NeoForge.EVENT_BUS.addListener(PaleBiomes::onServerAboutToStart);
         NeoForge.EVENT_BUS.addListener(PalePoison::onPlayerTick);

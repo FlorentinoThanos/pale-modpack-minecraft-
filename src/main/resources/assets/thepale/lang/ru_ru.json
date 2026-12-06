@@ -107,5 +107,10 @@
   "boon.thepale.long_potions": "Долгие зелья",
   "boon.thepale.long_potions.desc": "Выпитые зелья действуют в два раза дольше.",
   "boon.thepale.deep_pockets": "Глубокие карманы",
-  "boon.thepale.deep_pockets.desc": "+1 ряд из 9 слотов под инвентарём. Туда же попадает подобранное, когда инвентарь полон."
+  "boon.thepale.deep_pockets.desc": "+1 ряд из 9 слотов под инвентарём. Туда же попадает подобранное, когда инвентарь полон.",
+  "effect.thepale.antigravity": "Антигравитация",
+  "screen.thepale.beacon.fuel": "Прометиум",
+  "screen.thepale.beacon.left": "%s д. %s ч.",
+  "screen.thepale.beacon.empty": "Нет топлива",
+  "screen.thepale.beacon.needs_level": "Нужен 4 ур."
 }

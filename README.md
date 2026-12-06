@@ -161,6 +161,14 @@ queue up, so two rewards in a row are two choices.
 
 Quests with a boon: A Bed of Your Own, Diamonds, Into the Nether, Enchanter, Blazes and the Wither (two).
 
+## Beacon: anti-gravity field
+
+A full (level 4) beacon has a second slot, right of the window, for Oritech's prometheum (`c:ingots/prometheum`, up to
+a stack). One ingot burns for one Minecraft day (20 minutes) while the beacon is lit; the window shows the days and
+hours left. While it burns, players within the beacon's range (50 blocks, the whole height) get the Anti-gravity
+effect and can fly as in creative mode (double jump). Out of the field, or when the fuel runs out, the flight ends and
+they fall slowly for 10 seconds. A broken beacon drops its prometheum.
+
 ## The way in
 
 Nothing changes at a line: over the last 120 blocks before the inner radius (1280 to 1400 by default) the fog closes

@@ -5,6 +5,9 @@
   "plugin": "com.example.thepale.mixinsupport.ThePaleMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BeaconBlockEntityMixin",
+    "BeaconBlockMixin",
+    "BeaconMenuMixin",
     "BiomeSourceMixin",
     "ChunkGeneratorStructureStateMixin",
     "InventoryMenuMixin",

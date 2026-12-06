@@ -124,5 +124,10 @@
   "boon.thepale.long_potions": "Long Potions",
   "boon.thepale.long_potions.desc": "Potions you drink last twice as long.",
   "boon.thepale.deep_pockets": "Deep Pockets",
-  "boon.thepale.deep_pockets.desc": "+1 row of 9 slots under your inventory. Pickups go there when the inventory is full."
+  "boon.thepale.deep_pockets.desc": "+1 row of 9 slots under your inventory. Pickups go there when the inventory is full.",
+  "effect.thepale.antigravity": "Anti-gravity",
+  "screen.thepale.beacon.fuel": "Prometheum",
+  "screen.thepale.beacon.left": "%sd %sh",
+  "screen.thepale.beacon.empty": "No fuel",
+  "screen.thepale.beacon.needs_level": "Needs level 4"
 }
