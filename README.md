@@ -152,7 +152,7 @@ queue up, so two rewards in a row are two choices.
 - **Legendary:** Beacon Path: stand on a lit beacon and sneak to pick any lit beacon you have opened (any dimension)
   and go there; once every 5 minutes.
   Undying Soul: on death you keep your items, pocket, experience and every perk (Curios slots still drop).
-  Treasure Sense: unopened loot chests, barrels and the like within about 50 blocks glow gold through walls.
+  Treasure Sense: unopened loot chests, barrels and the like within 8 chunks (about 130 blocks) glow gold through walls.
 - **Gifts** are items, given at once: 2 golden apples, 16 iron, 3 diamonds (rare), an Insight I–III book (rare), an
   enchanted golden apple (epic), enchanted books Sharpness X, Protection X and Unbreaking X (epic).
 - Each card rolls its rarity (common 75%, rare 19%, epic 5%, legendary 1%: `[boons] rarityChances`); the three are always

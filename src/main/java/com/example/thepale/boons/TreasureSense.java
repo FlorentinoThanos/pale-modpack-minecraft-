@@ -20,8 +20,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 public final class TreasureSense {
     public static final ResourceLocation BOON = ThePale.id("treasure_sense");
-    /** How far to look, in chunks around the player's own (3 → a 7×7 chunk square, about 56 blocks each way). */
-    static final int CHUNK_RADIUS = 3;
+    /** How far to look, in chunks around the player's own (8 → a 17×17 chunk square, about 130 blocks each way). */
+    static final int CHUNK_RADIUS = 8;
     static final int MAX = 256;
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
