@@ -41,15 +41,16 @@ public record Boon(
     public record AttributeBonus(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {}
 
     public enum Rarity {
-        COMMON(80, 0xFFB0B0B0),
-        RARE(15, 0xFF4FA3FF),
-        EPIC(5, 0xFFC566FF);
+        COMMON(75, 0xFFB0B0B0),
+        RARE(19, 0xFF4FA3FF),
+        EPIC(5, 0xFFC566FF),
+        LEGENDARY(1, 0xFFFFB020);
 
         /** The default chance in percent; the config ({@code [boons] rarityChances}) can change it. */
-        public final int weight;
+        public final double weight;
         public final int color;
 
-        Rarity(int weight, int color) {
+        Rarity(double weight, int color) {
             this.weight = weight;
             this.color = color;
         }

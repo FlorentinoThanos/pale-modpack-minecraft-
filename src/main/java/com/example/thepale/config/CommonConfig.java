@@ -50,7 +50,7 @@ public final class CommonConfig {
     private static final ModConfigSpec.IntValue DARK_METAL_SET_STRENGTH;
     private static final ModConfigSpec.BooleanValue ANCHOR_KEEPS_INVENTORY;
     private static final ModConfigSpec.IntValue BOON_LEVELS_LOST_ON_DEATH;
-    private static final ModConfigSpec.ConfigValue<List<? extends Integer>> BOON_RARITY_CHANCES;
+    private static final ModConfigSpec.ConfigValue<List<? extends Double>> BOON_RARITY_CHANCES;
     private static final ModConfigSpec.BooleanValue COLOSSUS_ENABLED;
     private static final ModConfigSpec.BooleanValue COLOSSUS_INVULNERABLE;
     private static final ModConfigSpec.DoubleValue COLOSSUS_WALK_SPEED;
@@ -334,9 +334,9 @@ public final class CommonConfig {
                 .defineInRange("levelsLostOnDeath", 1, 0, 100);
         BOON_RARITY_CHANCES = builder
                 .comment(
-                        "The chance of each card being common, rare and epic, in that order (weights: they need not add up",
-                        "to 100). Within a rarity each boon's \"weight\" in its file decides.")
-                .defineList("rarityChances", List.of(80, 15, 5), () -> 10, value -> value instanceof Integer i && i >= 0);
+                        "The chance of each card being common, rare, epic and legendary, in that order (weights: they need not",
+                        "add up to 100). Within a rarity each boon's \"weight\" in its file decides.")
+                .defineList("rarityChances", List.of(75.0, 19.0, 5.0, 1.0), () -> 1.0, value -> value instanceof Number n && n.doubleValue() >= 0);
         builder.pop();
 
         builder.push("colossus");
@@ -452,12 +452,13 @@ public final class CommonConfig {
         return SPEC.isLoaded() ? BOON_LEVELS_LOST_ON_DEATH.get() : BOON_LEVELS_LOST_ON_DEATH.getDefault();
     }
 
-    /** {@return the chance weights of common, rare and epic boon cards} */
-    public static int[] boonRarityChances() {
-        List<? extends Integer> list = SPEC.isLoaded() ? BOON_RARITY_CHANCES.get() : List.of(80, 15, 5);
-        int[] chances = new int[com.example.thepale.boons.Boon.Rarity.values().length];
+    /** {@return the chance weights of common, rare, epic and legendary boon cards} */
+    public static double[] boonRarityChances() {
+        List<?> list = SPEC.isLoaded() ? BOON_RARITY_CHANCES.get() : List.of();
+        double[] chances = new double[com.example.thepale.boons.Boon.Rarity.values().length];
         for (int i = 0; i < chances.length; i++) {
-            chances[i] = i < list.size() ? Math.max(0, list.get(i)) : com.example.thepale.boons.Boon.Rarity.values()[i].weight;
+            chances[i] = i < list.size() && list.get(i) instanceof Number n ? Math.max(0, n.doubleValue())
+                    : com.example.thepale.boons.Boon.Rarity.values()[i].weight;
         }
         return chances;
     }
