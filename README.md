@@ -146,7 +146,7 @@ queue up, so two rewards in a row are two choices.
 
 - **Perks** are kept by level: +1 heart (up to 5), +1 melee damage, +5% speed, +1 armour, +10% mining speed, +1 luck,
   less knockback, freezing and overheating 15% slower (Cold Sweat) (up to 3 each), soft landing (+2 blocks of safe fall, up to 2), long arms (+0.5 reach, rare, up to 2),
-  Pale Ward (the Pale's poison 25% weaker, rare, up to 2), lifesteal (5% of damage dealt, rare, up to 2), Long Potions (drunk potions last twice as long, rare) and Second
+  lifesteal (5% of damage dealt, rare, up to 2), Long Potions (drunk potions last twice as long, rare) and Second
   Wind (saves from death like a totem once every 10 minutes, epic).
 - **Gifts** are items, given at once: 2 golden apples, 16 iron, 3 diamonds (rare), an Insight I–III book (rare), an
   enchanted golden apple (epic).

@@ -13,7 +13,7 @@ import net.minecraft.world.item.Item;
  *
  * @param maxLevel how many times it can be taken; 0 for a one-off gift (items), which can come again and again
  * @param kind     what it does: {@code attribute}, {@code item}, {@code loot_table} or {@code special}
- * @param special  for {@code special}: {@code lifesteal}, {@code second_wind} or {@code pale_ward}
+ * @param special  for {@code special}: {@code lifesteal}, {@code second_wind} or {@code long_potions}
  */
 public record Boon(
         ResourceLocation id,

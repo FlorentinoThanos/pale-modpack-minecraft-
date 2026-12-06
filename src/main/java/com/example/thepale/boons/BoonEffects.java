@@ -13,13 +13,10 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 public final class BoonEffects {
     public static final String LIFESTEAL = "lifesteal";
     public static final String SECOND_WIND = "second_wind";
-    public static final String PALE_WARD = "pale_ward";
     public static final String LONG_POTIONS = "long_potions";
 
     /** Health back per level, as a part of the damage dealt. */
     private static final float LIFESTEAL_PER_LEVEL = 0.05F;
-    /** Pale poison taken away per level. */
-    private static final double PALE_WARD_PER_LEVEL = 0.25;
     private static final long SECOND_WIND_COOLDOWN = 20 * 60 * 10;
 
     private BoonEffects() {}
@@ -32,11 +29,6 @@ public final class BoonEffects {
             if (special.equals(boon.special())) level = Math.max(level, data.level(boon.id()));
         }
         return level;
-    }
-
-    /** {@return how much of the Pale's poison reaches the player: 1 without Pale Ward} */
-    public static double paleWardFactor(Player player) {
-        return Math.max(0.0, 1.0 - PALE_WARD_PER_LEVEL * level(player, PALE_WARD));
     }
 
     public static void onDamage(LivingDamageEvent.Post event) {
