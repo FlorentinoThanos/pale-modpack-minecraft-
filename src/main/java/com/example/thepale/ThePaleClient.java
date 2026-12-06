@@ -47,6 +47,9 @@ public final class ThePaleClient {
         modBus.addListener(BoonClient::onRegisterKeys);
         NeoForge.EVENT_BUS.addListener(BoonClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(BoonClient::onLoggingOut);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.client.TreasureSenseRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.client.TreasureSenseRenderer::onLoggingOut);
+        com.example.thepale.boons.BoonPayloads.chestsHandler = com.example.thepale.boons.client.TreasureSenseRenderer::accept;
         NeoForge.EVENT_BUS.addListener(BoonClient::onContainerBackground);
 
         NeoForge.EVENT_BUS.addListener(PaleWallRenderer::onRenderLevelStage);

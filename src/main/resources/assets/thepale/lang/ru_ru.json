@@ -135,5 +135,7 @@
   "message.thepale.beacon_path.dark": "Тот маяк не горит",
   "message.thepale.soul_kept": "Бессмертная душа сохранила всё",
   "boon.thepale.undying_soul": "Бессмертная душа",
-  "boon.thepale.undying_soul.desc": "После смерти ничего не теряешь: вещи, опыт и перки остаются при тебе."
+  "boon.thepale.undying_soul.desc": "После смерти ничего не теряешь: вещи, опыт и перки остаются при тебе.",
+  "boon.thepale.treasure_sense": "Чутьё кладоискателя",
+  "boon.thepale.treasure_sense.desc": "Неоткрытые сундуки с добычей рядом подсвечиваются сквозь стены."
 }

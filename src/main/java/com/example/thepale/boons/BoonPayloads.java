@@ -104,11 +104,27 @@ public final class BoonPayloads {
     /** Set by the client side to show an offer. */
     public static java.util.function.Consumer<Offer> clientHandler = offer -> {};
 
+    /** Unopened loot chests near the player (Treasure Sense). */
+    public record Chests(List<net.minecraft.core.BlockPos> positions) implements CustomPacketPayload {
+        public static final Type<Chests> TYPE = new Type<>(ThePale.id("treasure_chests"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Chests> STREAM_CODEC = StreamCodec.composite(
+                net.minecraft.core.BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list(TreasureSense.MAX)), Chests::positions,
+                Chests::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public static java.util.function.Consumer<Chests> chestsHandler = chests -> {};
+
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1").optional();
         registrar.playToClient(Offer.TYPE, Offer.STREAM_CODEC, (payload, context) -> clientHandler.accept(payload));
         registrar.playToClient(State.TYPE, State.STREAM_CODEC, (payload, context) -> Pocket.clientRows = payload.pocketRows());
         registrar.playToClient(BeaconList.TYPE, BeaconList.STREAM_CODEC, (payload, context) -> beaconListHandler.accept(payload));
+        registrar.playToClient(Chests.TYPE, Chests.STREAM_CODEC, (payload, context) -> chestsHandler.accept(payload));
         registrar.playToServer(Travel.TYPE, Travel.STREAM_CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) BeaconPath.travel(player, payload.index());
         });

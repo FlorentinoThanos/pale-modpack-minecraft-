@@ -78,6 +78,7 @@ public final class ThePale {
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> com.example.thepale.boons.BloodMoon.init());
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.BloodMoon::onLoggedIn);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.BeaconPath::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.TreasureSense::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.BloodMoon::onServerTick);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.Pocket::onPickup);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.example.thepale.boons.Pocket::onDrops);

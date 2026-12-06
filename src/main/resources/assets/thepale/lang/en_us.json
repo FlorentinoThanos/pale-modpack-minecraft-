@@ -152,5 +152,7 @@
   "message.thepale.beacon_path.dark": "That beacon isn't lit",
   "message.thepale.soul_kept": "Undying Soul kept everything",
   "boon.thepale.undying_soul": "Undying Soul",
-  "boon.thepale.undying_soul.desc": "On death you lose nothing: items, experience and perks stay with you."
+  "boon.thepale.undying_soul.desc": "On death you lose nothing: items, experience and perks stay with you.",
+  "boon.thepale.treasure_sense": "Treasure Sense",
+  "boon.thepale.treasure_sense.desc": "Unopened loot chests nearby glow through walls."
 }
