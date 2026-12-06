@@ -50,6 +50,7 @@ public final class CommonConfig {
     private static final ModConfigSpec.IntValue DARK_METAL_SET_STRENGTH;
     private static final ModConfigSpec.BooleanValue ANCHOR_KEEPS_INVENTORY;
     private static final ModConfigSpec.IntValue BOON_LEVELS_LOST_ON_DEATH;
+    private static final ModConfigSpec.ConfigValue<List<? extends Integer>> BOON_RARITY_CHANCES;
     private static final ModConfigSpec.BooleanValue COLOSSUS_ENABLED;
     private static final ModConfigSpec.BooleanValue COLOSSUS_INVULNERABLE;
     private static final ModConfigSpec.DoubleValue COLOSSUS_WALK_SPEED;
@@ -331,6 +332,11 @@ public final class CommonConfig {
                         "level; on each death this many random perk levels are lost (0 = never; none either with the keepInventory",
                         "game rule). The pool itself is in the mod's data: data/thepale/thepale_boons/*.json (a data pack can change it).")
                 .defineInRange("levelsLostOnDeath", 1, 0, 100);
+        BOON_RARITY_CHANCES = builder
+                .comment(
+                        "The chance of each card being common, rare and epic, in that order (weights: they need not add up",
+                        "to 100). Within a rarity each boon's \"weight\" in its file decides.")
+                .defineList("rarityChances", List.of(80, 15, 5), () -> 10, value -> value instanceof Integer i && i >= 0);
         builder.pop();
 
         builder.push("colossus");
@@ -444,6 +450,16 @@ public final class CommonConfig {
     /** {@return how many random perk levels a death takes away} */
     public static int boonLevelsLostOnDeath() {
         return SPEC.isLoaded() ? BOON_LEVELS_LOST_ON_DEATH.get() : BOON_LEVELS_LOST_ON_DEATH.getDefault();
+    }
+
+    /** {@return the chance weights of common, rare and epic boon cards} */
+    public static int[] boonRarityChances() {
+        List<? extends Integer> list = SPEC.isLoaded() ? BOON_RARITY_CHANCES.get() : List.of(80, 15, 5);
+        int[] chances = new int[com.example.thepale.boons.Boon.Rarity.values().length];
+        for (int i = 0; i < chances.length; i++) {
+            chances[i] = i < list.size() ? Math.max(0, list.get(i)) : com.example.thepale.boons.Boon.Rarity.values()[i].weight;
+        }
+        return chances;
     }
 
     /** {@return the current settings; the defaults until the config file has been loaded} */

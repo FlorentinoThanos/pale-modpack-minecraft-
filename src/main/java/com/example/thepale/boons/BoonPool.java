@@ -138,7 +138,7 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
     }
 
     /**
-     * Draws up to three different boons the player can still take. Each card first rolls a rarity (60 / 30 / 10),
+     * Draws up to three different boons the player can still take. Each card first rolls a rarity (80 / 15 / 5 by default),
      * then a boon of that rarity by weight; if none is left at that rarity, any rarity.
      */
     public static List<ResourceLocation> draw(BoonData data, RandomSource random, List<ResourceLocation> keep) {
@@ -160,11 +160,13 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
     }
 
     private static Boon.Rarity rollRarity(RandomSource random) {
+        int[] chances = com.example.thepale.config.CommonConfig.boonRarityChances();
         int total = 0;
-        for (Boon.Rarity rarity : Boon.Rarity.values()) total += rarity.weight;
+        for (int chance : chances) total += chance;
+        if (total <= 0) return Boon.Rarity.COMMON;
         int roll = random.nextInt(total);
         for (Boon.Rarity rarity : Boon.Rarity.values()) {
-            roll -= rarity.weight;
+            roll -= chances[rarity.ordinal()];
             if (roll < 0) return rarity;
         }
         return Boon.Rarity.COMMON;

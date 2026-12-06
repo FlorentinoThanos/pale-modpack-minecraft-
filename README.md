@@ -150,8 +150,8 @@ queue up, so two rewards in a row are two choices.
   Wind (saves from death like a totem once every 10 minutes, epic).
 - **Gifts** are items, given at once: 2 golden apples, 16 iron, 3 diamonds (rare), an Insight I–III book (rare), an
   enchanted golden apple (epic).
-- Each card rolls its rarity (common 60%, rare 30%, epic 10%); the three are always different and a maxed perk is
-  never offered.
+- Each card rolls its rarity (common 80%, rare 15%, epic 5%: `[boons] rarityChances`); the three are always
+  different and a maxed perk is never offered.
 - On death one random perk level is lost (`[boons] levelsLostOnDeath`, 0 = none; none with keepInventory either).
 - The pool is data: `data/thepale/thepale_boons/<name>.json` (a data pack can add, change or switch off boons, see
   `BoonPool.java`); names and descriptions are `boon.<namespace>.<name>` and `.desc` in the language files.
