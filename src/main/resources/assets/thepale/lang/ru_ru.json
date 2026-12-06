@@ -100,10 +100,6 @@
   "boon.thepale.enchanted_apple": "Зачарованное яблоко",
   "boon.thepale.enchanted_apple.desc": "Зачарованное золотое яблоко.",
   "screen.thepale.boons.new": "Новый, до %s ур.",
-  "boon.thepale.cold_tolerance": "Закалка",
-  "boon.thepale.cold_tolerance.desc": "Замерзаешь на 15% медленнее (Cold Sweat).",
-  "boon.thepale.heat_tolerance": "Привычка к жаре",
-  "boon.thepale.heat_tolerance.desc": "Перегреваешься на 15% медленнее (Cold Sweat).",
   "boon.thepale.long_potions": "Долгие зелья",
   "boon.thepale.long_potions.desc": "Выпитые зелья действуют в два раза дольше.",
   "boon.thepale.deep_pockets": "Глубокие карманы",
@@ -114,5 +110,7 @@
   "screen.thepale.beacon.empty": "Нет топлива",
   "screen.thepale.beacon.needs_level": "Нужен 4 ур.",
   "message.thepale.boon.blood_moon": "Ты пережил кровавую луну! Выбор дара (%s из %s)",
-  "screen.thepale.boons.rarity.legendary": "Легендарный"
+  "screen.thepale.boons.rarity.legendary": "Легендарный",
+  "boon.thepale.hardened": "Закалка",
+  "boon.thepale.hardened.desc": "Замерзаешь и перегреваешься на 15% медленнее (Cold Sweat)."
 }

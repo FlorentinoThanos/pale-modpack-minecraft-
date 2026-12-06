@@ -1,8 +1,0 @@
-{
-  "rarity": "common",
-  "max_level": 3,
-  "icon": "minecraft:powder_snow_bucket",
-  "attribute": "cold_sweat:cold_dampening",
-  "amount": 0.15,
-  "operation": "add_value"
-}

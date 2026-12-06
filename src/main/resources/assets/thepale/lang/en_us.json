@@ -117,10 +117,6 @@
   "boon.thepale.enchanted_apple": "Enchanted Apple",
   "boon.thepale.enchanted_apple.desc": "An enchanted golden apple.",
   "screen.thepale.boons.new": "New, up to level %s",
-  "boon.thepale.cold_tolerance": "Hardened",
-  "boon.thepale.cold_tolerance.desc": "You freeze 15% slower (Cold Sweat).",
-  "boon.thepale.heat_tolerance": "Heat Adapted",
-  "boon.thepale.heat_tolerance.desc": "You overheat 15% slower (Cold Sweat).",
   "boon.thepale.long_potions": "Long Potions",
   "boon.thepale.long_potions.desc": "Potions you drink last twice as long.",
   "boon.thepale.deep_pockets": "Deep Pockets",
@@ -131,5 +127,7 @@
   "screen.thepale.beacon.empty": "No fuel",
   "screen.thepale.beacon.needs_level": "Needs level 4",
   "message.thepale.boon.blood_moon": "You survived the blood moon! Pick a boon (%s of %s)",
-  "screen.thepale.boons.rarity.legendary": "Legendary"
+  "screen.thepale.boons.rarity.legendary": "Legendary",
+  "boon.thepale.hardened": "Hardened",
+  "boon.thepale.hardened.desc": "You freeze and overheat 15% slower (Cold Sweat)."
 }
