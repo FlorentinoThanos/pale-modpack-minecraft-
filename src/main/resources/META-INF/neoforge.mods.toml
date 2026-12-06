@@ -53,6 +53,14 @@ versionRange = "[0,)"
 ordering = "NONE"
 side = "CLIENT"
 
+# Not needed, but with Enhanced Celestials 2 our blood moon chances (lunar/event_probability) must load after its own.
+[[dependencies.thepale]]
+modId = "enhancedcelestials2defaultlunarevents"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Not needed, but with Create Diesel Generators our oil_biomes tag (oil only on the hot island) must load after its own.
 [[dependencies.thepale]]
 modId = "createdieselgenerators"

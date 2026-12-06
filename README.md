@@ -161,6 +161,11 @@ queue up, so two rewards in a row are two choices.
 
 Quests with a boon: A Bed of Your Own, Diamonds, Into the Nether, Enchanter, Blazes and the Wither (two).
 
+Blood moons (Enhanced Celestials 2): one comes every seventh night (days 7, 14, 21, ...; The Pale books it with
+Enhanced Celestials' own schedule the day before, and switches off its random blood moons; the rare super blood moon
+still comes by chance). A player who is in the world during a blood moon and doesn't die before morning gets a
+choice of three boons, for their first 10 blood moons.
+
 ## Beacon: anti-gravity field
 
 A full (level 4) beacon has a second slot, right of the window, for Oritech's prometheum (`c:ingots/prometheum`, up to

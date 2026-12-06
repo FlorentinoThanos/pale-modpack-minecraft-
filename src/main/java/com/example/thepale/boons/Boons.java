@@ -183,6 +183,7 @@ public final class Boons {
     public static void onClone(PlayerEvent.Clone event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         BoonData data = event.getOriginal().getData(DATA).copy();
+        if (event.isWasDeath()) data.bloodMark = false; // died during the blood moon: no reward for it
         if (event.isWasDeath() && !player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
             for (int i = CommonConfig.boonLevelsLostOnDeath(); i > 0; i--) {
                 loseRandomLevel(player, data);

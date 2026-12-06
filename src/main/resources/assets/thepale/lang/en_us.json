@@ -129,5 +129,6 @@
   "screen.thepale.beacon.fuel": "Prometheum",
   "screen.thepale.beacon.left": "%sd %sh",
   "screen.thepale.beacon.empty": "No fuel",
-  "screen.thepale.beacon.needs_level": "Needs level 4"
+  "screen.thepale.beacon.needs_level": "Needs level 4",
+  "message.thepale.boon.blood_moon": "You survived the blood moon! Pick a boon (%s of %s)"
 }
