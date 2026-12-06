@@ -149,5 +149,8 @@
   "message.thepale.beacon_path.stand": "Stand on a lit beacon",
   "message.thepale.beacon_path.cooldown": "Beacon Path is ready in %s s",
   "message.thepale.beacon_path.gone": "That beacon is gone",
-  "message.thepale.beacon_path.dark": "That beacon isn't lit"
+  "message.thepale.beacon_path.dark": "That beacon isn't lit",
+  "message.thepale.soul_kept": "Undying Soul kept everything",
+  "boon.thepale.undying_soul": "Undying Soul",
+  "boon.thepale.undying_soul.desc": "On death you lose nothing: items, experience and perks stay with you."
 }

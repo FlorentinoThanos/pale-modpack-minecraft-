@@ -132,5 +132,8 @@
   "message.thepale.beacon_path.stand": "Встань на горящий маяк",
   "message.thepale.beacon_path.cooldown": "Путь маяков восстановится через %s с",
   "message.thepale.beacon_path.gone": "Этого маяка больше нет",
-  "message.thepale.beacon_path.dark": "Тот маяк не горит"
+  "message.thepale.beacon_path.dark": "Тот маяк не горит",
+  "message.thepale.soul_kept": "Бессмертная душа сохранила всё",
+  "boon.thepale.undying_soul": "Бессмертная душа",
+  "boon.thepale.undying_soul.desc": "После смерти ничего не теряешь: вещи, опыт и перки остаются при тебе."
 }

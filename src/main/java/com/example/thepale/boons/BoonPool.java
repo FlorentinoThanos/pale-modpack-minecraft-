@@ -108,7 +108,7 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
         } else if (json.has("special")) {
             kind = "special";
             special = GsonHelper.getAsString(json, "special");
-            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets", "beacon_path").contains(special)) {
+            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets", "beacon_path", "undying_soul").contains(special)) {
                 throw new IllegalArgumentException("unknown special \"" + special + "\"");
             }
         } else {

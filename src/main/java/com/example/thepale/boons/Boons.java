@@ -1,5 +1,7 @@
 package com.example.thepale.boons;
 
+import com.example.thepale.AnchorKeepsInventory;
+
 import com.example.thepale.ThePale;
 import com.example.thepale.config.CommonConfig;
 import java.util.ArrayList;
@@ -184,7 +186,8 @@ public final class Boons {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         BoonData data = event.getOriginal().getData(DATA).copy();
         if (event.isWasDeath()) data.bloodMark = false; // died during the blood moon: no reward for it
-        if (event.isWasDeath() && !player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
+        if (event.isWasDeath() && !player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)
+                && data.level(AnchorKeepsInventory.UNDYING_SOUL) <= 0) { // Undying Soul: no perk is lost
             for (int i = CommonConfig.boonLevelsLostOnDeath(); i > 0; i--) {
                 loseRandomLevel(player, data);
             }

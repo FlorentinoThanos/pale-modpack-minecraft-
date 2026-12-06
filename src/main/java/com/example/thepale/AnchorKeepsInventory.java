@@ -1,7 +1,9 @@
 package com.example.thepale;
 
 import com.example.thepale.config.CommonConfig;
+import com.example.thepale.boons.Boons;
 import net.minecraft.ChatFormatting;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -23,18 +25,21 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * <p>When a player dies while their spawn point is a charged respawn anchor in the Nether, the inventory and
  * experience are moved into the player's persistent data before anything drops (so a Corpse body stays empty),
  * and put back on the respawned player. Kept in persistent data rather than memory, so a server restart while the
- * player is dead loses nothing. Curios slots (Elytra Slot) are not part of the inventory and drop as usual.
+ * player is dead loses nothing. The legendary boon Undying Soul does the same on every death, anchor or not. Curios slots (Elytra Slot) are not part of the inventory and drop as usual.
  */
 public final class AnchorKeepsInventory {
     public static final String KEY = "thepale_anchor_kept";
+    /** The legendary boon that keeps everything on any death, like a charged anchor that never runs out. */
+    public static final ResourceLocation UNDYING_SOUL = ThePale.id("undying_soul");
 
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!CommonConfig.get().anchorKeepsInventory()) return;
         if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
-        if (!hasChargedNetherAnchor(player)) return;
+        boolean soul = Boons.data(player).level(UNDYING_SOUL) > 0;
+        if (!soul && !(CommonConfig.get().anchorKeepsInventory() && hasChargedNetherAnchor(player))) return;
 
         CompoundTag kept = new CompoundTag();
+        kept.putBoolean("soul", soul);
         kept.put("inventory", player.getInventory().save(new ListTag()));
         kept.putInt("level", player.experienceLevel);
         kept.putInt("total", player.totalExperience);
@@ -59,7 +64,7 @@ public final class AnchorKeepsInventory {
         player.experienceLevel = kept.getInt("level");
         player.totalExperience = kept.getInt("total");
         player.experienceProgress = kept.getFloat("progress");
-        player.displayClientMessage(Component.translatable("message.thepale.anchor_kept")
+        player.displayClientMessage(Component.translatable(kept.getBoolean("soul") ? "message.thepale.soul_kept" : "message.thepale.anchor_kept")
                 .withStyle(ChatFormatting.LIGHT_PURPLE), true);
     }
 
