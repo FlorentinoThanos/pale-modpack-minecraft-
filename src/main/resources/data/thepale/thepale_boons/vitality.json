@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 5,
+  "icon": "minecraft:glistering_melon_slice",
+  "attribute": "minecraft:generic.max_health",
+  "amount": 2,
+  "operation": "add_value"
+}

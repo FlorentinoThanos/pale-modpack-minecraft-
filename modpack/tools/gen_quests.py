@@ -96,6 +96,12 @@ def unlock(name):
             "elevate_perms": True, "permission_level": 2, "silent": True}
 
 
+def boon():
+    """The Pale: a choice of one of three random boons (a window pops up, see the boons in The Pale's README)."""
+    return {"type": "command", "command": "/thepale boon offer @p",
+            "elevate_perms": True, "permission_level": 2, "silent": True}
+
+
 def table_long(key):
     return int(qid("table/" + key), 16)
 
@@ -163,20 +169,20 @@ chapter("mild", "minecraft:oak_sapling", "Тихий остров", "The Mild Is
       "Сделай каменную кирку. В награду откроется рецепт кровати: до этого его нет.",
       "Make a stone pickaxe. The reward unlocks the bed recipe, which is locked until then.",
       [item("minecraft:stone_pickaxe")], [unlock("bed")], ["mild/table"]),
-    Q("mild/bed", 3, 0, "Своя кровать", "A Bed of Your Own", "Сделай кровать любого цвета. Теперь ночь можно проспать.",
-      "Make a bed of any colour. Now you can sleep through the night.",
-      [adv("palestore:quest/has_bed")], [xp(75)], ["mild/stone"], icon="minecraft:red_bed"),
+    Q("mild/bed", 3, 0, "Своя кровать", "A Bed of Your Own", "Сделай кровать любого цвета. Теперь ночь можно проспать. В награду выбор одного из трёх даров.",
+      "Make a bed of any colour. Now you can sleep through the night. The reward: pick one of three boons.",
+      [adv("palestore:quest/has_bed")], [xp(75), boon()], ["mild/stone"], icon="minecraft:red_bed"),
     Q("mild/iron", 4, 0, "Железная кирка", "Iron Pickaxe", "Железная кирка добывает алмазы. Огнестойкость в награду пригодится у лавы.",
       "An iron pickaxe can mine diamonds. The fire resistance reward helps around lava.",
       [item("minecraft:iron_pickaxe")], [FIRE_RES], ["mild/bed"]),
     Q("mild/diamonds", 5, 0, "Алмазы", "Diamonds",
-      "Добудь 5 алмазов. Алмазную кирку пока не скрафтить: её рецепт откроется в Незере.",
-      "Mine 5 diamonds. You can't craft a diamond pickaxe yet: its recipe unlocks in the Nether.",
-      [item("minecraft:diamond", 5)], [give("minecraft:book", 5), xp(100)], ["mild/iron"]),
+      "Добудь 5 алмазов. Алмазную кирку пока не скрафтить: её рецепт откроется в Незере. В награду ещё и выбор дара.",
+      "Mine 5 diamonds. You can't craft a diamond pickaxe yet: its recipe unlocks in the Nether. You also get to pick a boon.",
+      [item("minecraft:diamond", 5)], [give("minecraft:book", 5), xp(100), boon()], ["mild/iron"]),
     Q("mild/nether", 6, 0, "В Незер", "Into the Nether",
-      "Обсидиан без алмазной кирки не добыть, поэтому портал отливают на месте: выложи форму, залей лаву в каждую ячейку рамки и полей водой. Ещё обсидиан бывает в разрушенных порталах. Войди в Незер: откроется рецепт алмазной кирки и глава «Незер».",
-      "Without a diamond pickaxe you can't mine obsidian, so cast the portal in place: build a mould, pour lava into each frame cell and pour water over it. Ruined portals also hold obsidian. Enter the Nether to unlock the diamond pickaxe recipe and the Nether chapter.",
-      [dim("minecraft:the_nether")], [unlock("diamond_pickaxe")], ["mild/diamonds"], icon="minecraft:obsidian"),
+      "Обсидиан без алмазной кирки не добыть, поэтому портал отливают на месте: выложи форму, залей лаву в каждую ячейку рамки и полей водой. Ещё обсидиан бывает в разрушенных порталах. Войди в Незер: откроется рецепт алмазной кирки и глава «Незер», а ещё выбор дара.",
+      "Without a diamond pickaxe you can't mine obsidian, so cast the portal in place: build a mould, pour lava into each frame cell and pour water over it. Ruined portals also hold obsidian. Enter the Nether to unlock the diamond pickaxe recipe and the Nether chapter, and pick a boon.",
+      [dim("minecraft:the_nether")], [unlock("diamond_pickaxe"), boon()], ["mild/diamonds"], icon="minecraft:obsidian"),
     Q("mild/south", 7, 0, "Дорога на юг", "The Road South",
       "Горячий остров лежит в 3500–4500 блоках к югу, в Незере это в 8 раз ближе. Иди на юг до места около x 0, z 500 (от −60 до 60 по x и от 440 до 560 по z). Портал, построенный там, выведет на горячий остров.",
       "The hot island lies 3500 to 4500 blocks south; in the Nether that is 8 times closer. Head south to around x 0, z 500 (x −60 to 60, z 440 to 560). A portal built there leads to the hot island.",
@@ -229,9 +235,9 @@ chapter("mild", "minecraft:oak_sapling", "Тихий остров", "The Mild Is
       "Принеси 15 книжных полок (они не заберутся) и поставь их вокруг стола: так он даёт самые сильные зачарования.",
       "Bring 15 bookshelves (they are not taken) and place them around the table: that gives the strongest enchantments.",
       [item("minecraft:bookshelf", 15)], [book("minecraft:mending")], ["mild/enchanting"]),
-    Q("mild/enchanter", 6.5, -3.25, "Чародей", "Enchanter", "Зачаруй предметы на столе 30 раз. Дальше глава Death List.",
-      "Enchant items on the table 30 times. Next comes the Death List chapter.",
-      [stat("minecraft:enchant_item", 30)], [], ["mild/bookshelves"], icon="minecraft:experience_bottle"),
+    Q("mild/enchanter", 6.5, -3.25, "Чародей", "Enchanter", "Зачаруй предметы на столе 30 раз. Дальше глава Death List. В награду выбор дара.",
+      "Enchant items on the table 30 times. Next comes the Death List chapter. The reward: pick a boon.",
+      [stat("minecraft:enchant_item", 30)], [boon()], ["mild/bookshelves"], icon="minecraft:experience_bottle"),
 ], scale=1.5)
 
 
@@ -263,8 +269,8 @@ chapter("nether", "minecraft:netherrack", "Незер", "The Nether",
        [item("minecraft:diamond_pickaxe")], [rand("efficiency_book")], ["nether/arrive"]),
     NQ("nether/fortress", 2, 0, "Крепость", "Fortress", "Найди крепость Незера.", "Find a Nether fortress.",
        [structure("minecraft:fortress")], [xp(100), give("minecraft:golden_apple")], ["nether/pick"], icon="minecraft:nether_bricks"),
-    NQ("nether/blaze", 3, 0, "Ифриты", "Blazes", "Убей 8 ифритов и собери 6 огненных стержней.", "Kill 8 blazes and collect 6 blaze rods.",
-       [kill("minecraft:blaze", 8), item("minecraft:blaze_rod", 6)], [xp(150)], ["nether/fortress"], icon="minecraft:blaze_rod"),
+    NQ("nether/blaze", 3, 0, "Ифриты", "Blazes", "Убей 8 ифритов и собери 6 огненных стержней. В награду выбор дара.", "Kill 8 blazes and collect 6 blaze rods. The reward: pick a boon.",
+       [kill("minecraft:blaze", 8), item("minecraft:blaze_rod", 6)], [xp(150), boon()], ["nether/fortress"], icon="minecraft:blaze_rod"),
     NQ("nether/brewing", 4, 0, "Зельеварка", "Brewing Stand", "Поставь варочную стойку. Адский нарост растёт в крепостях.",
        "Make a brewing stand. Nether wart grows in fortresses.",
        [item("minecraft:brewing_stand")], [give("minecraft:nether_wart", 8)], ["nether/blaze"]),
@@ -302,9 +308,9 @@ chapter("nether", "minecraft:netherrack", "Незер", "The Nether",
     # ---- вверх от 4: иссушитель
     NQ("nether/skulls", 3.75, -1.25, "Черепа", "Skulls", "Добудь 3 черепа скелетов-иссушителей.", "Collect 3 wither skeleton skulls.",
        [item("minecraft:wither_skeleton_skull", 3)], [xp(200)], ["nether/blaze"]),
-    NQ("nether/wither", 4.25, -2.25, "Иссушитель", "The Wither", "Призови и победи Иссушителя. Подальше от дома.",
-       "Summon and defeat the Wither. Far from home.",
-       [kill("minecraft:wither")], [xp(1000), give("minecraft:golden_apple", 2)], ["nether/skulls"], icon="minecraft:nether_star"),
+    NQ("nether/wither", 4.25, -2.25, "Иссушитель", "The Wither", "Призови и победи Иссушителя. Подальше от дома. В награду два выбора дара.",
+       "Summon and defeat the Wither. Far from home. The reward: pick two boons.",
+       [kill("minecraft:wither")], [xp(1000), give("minecraft:golden_apple", 2), boon(), boon()], ["nether/skulls"], icon="minecraft:nether_star"),
     NQ("nether/beacon", 4.75, -3.25, "Маяк", "Beacon", "Звезда Незера и обсидиан.", "A nether star and obsidian.",
        [item("minecraft:beacon")], [xp(300)], ["nether/wither"]),
     # ---- вниз от 1: якорь возрождения (The Pale 1.11: заряженный якорь в Незере сохраняет вещи при смерти)

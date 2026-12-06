@@ -1,5 +1,10 @@
 package com.example.thepale;
 
+import com.example.thepale.boons.BoonCommands;
+import com.example.thepale.boons.BoonEffects;
+import com.example.thepale.boons.BoonPayloads;
+import com.example.thepale.boons.BoonPool;
+import com.example.thepale.boons.Boons;
 import com.example.thepale.colossus.ColossusCommands;
 import com.example.thepale.colossus.ColossusKeeper;
 import com.example.thepale.colossus.ColossusRegistry;
@@ -31,6 +36,7 @@ public final class ThePale {
         modBus.addListener(CommonConfig::onReload);
         PaleWorldgen.register(modBus);
         ColossusRegistry.register(modBus);
+        Boons.register(modBus);
 
         NeoForge.EVENT_BUS.addListener(PaleBiomes::onServerAboutToStart);
         NeoForge.EVENT_BUS.addListener(PalePoison::onPlayerTick);
@@ -57,6 +63,16 @@ public final class ThePale {
         NeoForge.EVENT_BUS.addListener(EffectTweaks::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AnchorKeepsInventory::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(AnchorKeepsInventory::onClone);
+
+        // Boons: a choice of three rewards after some quests.
+        modBus.addListener(BoonPayloads::onRegisterPayloads);
+        NeoForge.EVENT_BUS.addListener(BoonPool::onAddReloadListeners);
+        NeoForge.EVENT_BUS.addListener(BoonCommands::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(Boons::onLoggedIn);
+        NeoForge.EVENT_BUS.addListener(Boons::onRespawn);
+        NeoForge.EVENT_BUS.addListener(Boons::onClone);
+        NeoForge.EVENT_BUS.addListener(BoonEffects::onDamage);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, BoonEffects::onDeath);
     }
 
     public static ResourceLocation id(String path) {

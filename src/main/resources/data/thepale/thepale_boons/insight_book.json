@@ -1,0 +1,5 @@
+{
+  "rarity": "rare",
+  "icon": "minecraft:enchanted_book",
+  "loot_table": "thepale:boons/insight_book"
+}

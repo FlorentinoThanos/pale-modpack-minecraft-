@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:iron_pickaxe",
+  "attribute": "minecraft:player.block_break_speed",
+  "amount": 0.1,
+  "operation": "add_multiplied_base"
+}

@@ -49,6 +49,7 @@ public final class CommonConfig {
     private static final ModConfigSpec.ConfigValue<List<? extends Number>> RAMPAGE_SPEED_BONUS;
     private static final ModConfigSpec.IntValue DARK_METAL_SET_STRENGTH;
     private static final ModConfigSpec.BooleanValue ANCHOR_KEEPS_INVENTORY;
+    private static final ModConfigSpec.IntValue BOON_LEVELS_LOST_ON_DEATH;
     private static final ModConfigSpec.BooleanValue COLOSSUS_ENABLED;
     private static final ModConfigSpec.BooleanValue COLOSSUS_INVULNERABLE;
     private static final ModConfigSpec.DoubleValue COLOSSUS_WALK_SPEED;
@@ -323,6 +324,15 @@ public final class CommonConfig {
                 .define("anchorKeepsInventory", true);
         builder.pop();
 
+        builder.push("boons");
+        BOON_LEVELS_LOST_ON_DEATH = builder
+                .comment(
+                        "Boons: some quests give a choice of three random rewards (/thepale boon offer @p). Perks are kept by",
+                        "level; on each death this many random perk levels are lost (0 = never; none either with the keepInventory",
+                        "game rule). The pool itself is in the mod's data: data/thepale/thepale_boons/*.json (a data pack can change it).")
+                .defineInRange("levelsLostOnDeath", 1, 0, 100);
+        builder.pop();
+
         builder.push("colossus");
         COLOSSUS_ENABLED = builder
                 .comment(
@@ -430,6 +440,11 @@ public final class CommonConfig {
             double eventMaxMinutes) {}
 
     private static volatile Settings current = read(true);
+
+    /** {@return how many random perk levels a death takes away} */
+    public static int boonLevelsLostOnDeath() {
+        return SPEC.isLoaded() ? BOON_LEVELS_LOST_ON_DEATH.get() : BOON_LEVELS_LOST_ON_DEATH.getDefault();
+    }
 
     /** {@return the current settings; the defaults until the config file has been loaded} */
     public static Settings get() {

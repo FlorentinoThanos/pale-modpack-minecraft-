@@ -10,15 +10,15 @@
 	quest.06F27455A8C1762B.title: "Bucket"
 	quest.0BC8FFA36F43ED32.quest_desc: ["The netherite upgrade template is in bastion chests."]
 	quest.0BC8FFA36F43ED32.title: "Upgrade Template"
-	quest.0D317297C92105F5.quest_desc: ["Enchant items on the table 30 times. Next comes the Death List chapter."]
+	quest.0D317297C92105F5.quest_desc: ["Enchant items on the table 30 times. Next comes the Death List chapter. The reward: pick a boon."]
 	quest.0D317297C92105F5.title: "Enchanter"
 	quest.0D95AD042A8F6753.quest_desc: ["Dangerous, but full of gold, templates and debris."]
 	quest.0D95AD042A8F6753.title: "Bastion"
-	quest.117325654E654D62.quest_desc: ["Kill 8 blazes and collect 6 blaze rods."]
+	quest.117325654E654D62.quest_desc: ["Kill 8 blazes and collect 6 blaze rods. The reward: pick a boon."]
 	quest.117325654E654D62.title: "Blazes"
 	quest.11E96124CD295ED1.quest_desc: ["The nastiest place in the Nether."]
 	quest.11E96124CD295ED1.title: "Basalt Deltas"
-	quest.11EE6307F604292F.quest_desc: ["Without a diamond pickaxe you can't mine obsidian, so cast the portal in place: build a mould, pour lava into each frame cell and pour water over it. Ruined portals also hold obsidian. Enter the Nether to unlock the diamond pickaxe recipe and the Nether chapter."]
+	quest.11EE6307F604292F.quest_desc: ["Without a diamond pickaxe you can't mine obsidian, so cast the portal in place: build a mould, pour lava into each frame cell and pour water over it. Ruined portals also hold obsidian. Enter the Nether to unlock the diamond pickaxe recipe and the Nether chapter, and pick a boon."]
 	quest.11EE6307F604292F.title: "Into the Nether"
 	quest.142A7D5B0E76BB45.quest_desc: ["Breed any two animals."]
 	quest.142A7D5B0E76BB45.title: "New Arrivals"
@@ -38,11 +38,11 @@
 	quest.295417956A1A5F30.title: "Oh Shiny"
 	quest.2B84337841810FE1.quest_desc: ["Put a smokestack on a boiler or an icebox."]
 	quest.2B84337841810FE1.title: "Getting Cozy"
-	quest.2D9C6B5CDD4A72BE.quest_desc: ["Summon and defeat the Wither. Far from home."]
+	quest.2D9C6B5CDD4A72BE.quest_desc: ["Summon and defeat the Wither. Far from home. The reward: pick two boons."]
 	quest.2D9C6B5CDD4A72BE.title: "The Wither"
 	quest.316BDBE7B30479D1.quest_desc: ["Hoglins graze in the crimson forest."]
 	quest.316BDBE7B30479D1.title: "Hoglin Hide"
-	quest.32B2FC7FC1FE0154.quest_desc: ["Make a bed of any colour. Now you can sleep through the night."]
+	quest.32B2FC7FC1FE0154.quest_desc: ["Make a bed of any colour. Now you can sleep through the night. The reward: pick one of three boons."]
 	quest.32B2FC7FC1FE0154.title: "A Bed of Your Own"
 	quest.347ECC69BCE02B07.quest_desc: ["Make iron leggings and boots."]
 	quest.347ECC69BCE02B07.title: "Iron Legs"
@@ -52,7 +52,7 @@
 	quest.3C8B601B55377999.title: "Underground"
 	quest.3D852B29B66B7CE6.quest_desc: ["Collect 3 wither skeleton skulls."]
 	quest.3D852B29B66B7CE6.title: "Skulls"
-	quest.430EEFC8CC04719E.quest_desc: ["Mine 5 diamonds. You can't craft a diamond pickaxe yet: its recipe unlocks in the Nether."]
+	quest.430EEFC8CC04719E.quest_desc: ["Mine 5 diamonds. You can't craft a diamond pickaxe yet: its recipe unlocks in the Nether. You also get to pick a boon."]
 	quest.430EEFC8CC04719E.title: "Diamonds"
 	quest.43D38460798BDC87.quest_desc: ["Plant any crop."]
 	quest.43D38460798BDC87.title: "First Crop"

@@ -118,6 +118,14 @@
 					type: "xp"
 					xp: 150
 				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "3B1A58A7E4D2B267"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
 			]
 			tasks: [
 				{
@@ -513,6 +521,22 @@
 						id: "minecraft:golden_apple"
 					}
 					type: "item"
+				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "7E8C7F858F4B3E7A"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "31C8734EED5142EB"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 			]
 			tasks: [

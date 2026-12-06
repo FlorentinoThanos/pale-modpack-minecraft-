@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:sugar",
+  "attribute": "minecraft:generic.movement_speed",
+  "amount": 0.05,
+  "operation": "add_multiplied_base"
+}

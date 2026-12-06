@@ -37,6 +37,8 @@ public final class PalePoison {
         double depth = (PaleShape.server().effectiveRadius(x, z) - config.poisonStart()) / (config.poisonFull() - config.poisonStart());
         // High above the Pale (elytra) the air is clean.
         depth = Math.min(depth, 1.0) * altitudeStrength(player);
+        // The Pale Ward boon thins the poison.
+        depth *= com.example.thepale.boons.BoonEffects.paleWardFactor(player);
         if (depth <= 0) {
             return;
         }

@@ -1,5 +1,6 @@
 package com.example.thepale;
 
+import com.example.thepale.boons.client.BoonClient;
 import com.example.thepale.client.PaleCloudSea;
 import com.example.thepale.client.PaleFog;
 import com.example.thepale.client.PaleParticles;
@@ -41,6 +42,11 @@ public final class ThePaleClient {
         modBus.addListener(PaleShaderFog::onRegisterShaders);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(ColossusRegistry.FROST_COLOSSUS.get(), ColossusRenderer::new));
+
+        BoonClient.init();
+        modBus.addListener(BoonClient::onRegisterKeys);
+        NeoForge.EVENT_BUS.addListener(BoonClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(BoonClient::onLoggingOut);
 
         NeoForge.EVENT_BUS.addListener(PaleWallRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(PaleCloudSea::onRenderLevelStage);

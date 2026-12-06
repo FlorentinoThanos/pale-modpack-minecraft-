@@ -103,6 +103,14 @@
 					type: "xp"
 					xp: 75
 				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "315BE8E732BB224D"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
 			]
 			tasks: [
 				{
@@ -164,6 +172,14 @@
 					type: "xp"
 					xp: 100
 				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "51E04F5C098E75BE"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
 			]
 			tasks: [
 				{
@@ -191,6 +207,14 @@
 					command: "/advancement grant @p only palestore:unlock/diamond_pickaxe"
 					elevate_perms: true
 					id: "7333DC5659EAA6EB"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "15CF4945B31C203C"
 					permission_level: 2
 					silent: true
 					type: "command"
@@ -682,7 +706,16 @@
 				id: "minecraft:experience_bottle"
 			}
 			id: "0D317297C92105F5"
-			rewards: [ ]
+			rewards: [
+				{
+					command: "/thepale boon offer @p"
+					elevate_perms: true
+					id: "12A8E9D42867D135"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
 			tasks: [
 				{
 					id: "0FF61DFEF1866D07"

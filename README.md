@@ -137,6 +137,29 @@ nothing gets generated.
 - **Water colour:** the water turns from blue to the Pale grey over the 250 blocks before the fog wall, in every
   biome, through a small client mixin on the water colour resolver (works with Sodium).
 
+## Boons (a roguelike choice of three)
+
+Some quests end with a choice: a window pops up with three random boons and the player takes one. The quest reward is
+a command, `/thepale boon offer @p` (FTB Quests, `elevate_perms`). The window opens as soon as no other screen is open
+(close the quest book and it's there); Esc puts it off, the boon key (B) or the next login brings it back. Offers
+queue up, so two rewards in a row are two choices.
+
+- **Perks** are kept by level: +1 heart (up to 5), +1 melee damage, +5% speed, +1 armour, +10% mining speed, +1 luck,
+  less knockback (up to 3 each), soft landing (+2 blocks of safe fall, up to 2), long arms (+0.5 reach, rare, up to 2),
+  Pale Ward (the Pale's poison 25% weaker, rare, up to 2), lifesteal (5% of damage dealt, rare, up to 2) and Second
+  Wind (saves from death like a totem once every 10 minutes, epic).
+- **Gifts** are items, given at once: 2 golden apples, 16 iron, 3 diamonds (rare), an Insight I–III book (rare), an
+  enchanted golden apple (epic).
+- Each card rolls its rarity (common 60%, rare 30%, epic 10%); the three are always different and a maxed perk is
+  never offered.
+- On death one random perk level is lost (`[boons] levelsLostOnDeath`, 0 = none; none with keepInventory either).
+- The pool is data: `data/thepale/thepale_boons/<name>.json` (a data pack can add, change or switch off boons, see
+  `BoonPool.java`); names and descriptions are `boon.<namespace>.<name>` and `.desc` in the language files.
+- Commands: `/thepale boon list` (your perks); for operators `offer <players> [count]`, `give <players> <boon>`,
+  `reset <players>`.
+
+Quests with a boon: A Bed of Your Own, Diamonds, Into the Nether, Enchanter, Blazes and the Wither (two).
+
 ## The way in
 
 Nothing changes at a line: over the last 120 blocks before the inner radius (1280 to 1400 by default) the fog closes
