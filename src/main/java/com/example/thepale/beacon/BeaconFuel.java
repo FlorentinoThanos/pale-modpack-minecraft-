@@ -15,6 +15,9 @@ public final class BeaconFuel {
 
         /** {@return whole in-game hours of fuel left, the burning ingot included} */
         int thepale$hoursLeft();
+
+        /** {@return whether the beacon is built and its beam reaches the sky} */
+        boolean thepale$lit();
     }
 
     /** Implemented by the beacon menu. */

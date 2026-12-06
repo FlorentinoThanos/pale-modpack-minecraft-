@@ -149,6 +149,8 @@ queue up, so two rewards in a row are two choices.
   lifesteal (5% of damage dealt, rare, up to 2), Long Potions (drunk potions last twice as long, rare), Deep Pockets (a row of 9 more inventory slots under the
   inventory per level, rare, up to 3; pickups go there when the inventory is full, it drops on death) and Second
   Wind (saves from death like a totem once every 10 minutes, epic).
+- **Legendary:** Beacon Path: stand on a lit beacon and sneak to pick any lit beacon you have opened (any dimension)
+  and go there; once every 5 minutes.
 - **Gifts** are items, given at once: 2 golden apples, 16 iron, 3 diamonds (rare), an Insight I–III book (rare), an
   enchanted golden apple (epic).
 - Each card rolls its rarity (common 75%, rare 19%, epic 5%, legendary 1%: `[boons] rarityChances`); the three are always

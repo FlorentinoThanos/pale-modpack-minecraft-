@@ -52,6 +52,44 @@ public final class BoonPayloads {
         }
     }
 
+    /** One known beacon: its number in the player's list, name, dimension and position. */
+    public record BeaconEntry(int index, String name, String dimension, int x, int y, int z) {
+        static final StreamCodec<RegistryFriendlyByteBuf, BeaconEntry> STREAM_CODEC = StreamCodec.of(
+                (buf, e) -> {
+                    buf.writeVarInt(e.index()); buf.writeUtf(e.name()); buf.writeUtf(e.dimension());
+                    buf.writeVarInt(e.x()); buf.writeVarInt(e.y()); buf.writeVarInt(e.z());
+                },
+                buf -> new BeaconEntry(buf.readVarInt(), buf.readUtf(), buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
+    }
+
+    /** The Beacon Path list, and the seconds until it may be used again. */
+    public record BeaconList(List<BeaconEntry> beacons, int cooldown) implements CustomPacketPayload {
+        public static final Type<BeaconList> TYPE = new Type<>(ThePale.id("beacon_list"));
+        static final StreamCodec<RegistryFriendlyByteBuf, BeaconList> STREAM_CODEC = StreamCodec.composite(
+                BeaconEntry.STREAM_CODEC.apply(ByteBufCodecs.list(64)), BeaconList::beacons,
+                ByteBufCodecs.VAR_INT, BeaconList::cooldown,
+                BeaconList::new);
+
+        @Override
+        public Type<BeaconList> type() {
+            return TYPE;
+        }
+    }
+
+    public record Travel(int index) implements CustomPacketPayload {
+        public static final Type<Travel> TYPE = new Type<>(ThePale.id("beacon_travel"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Travel> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Travel::index, Travel::new);
+
+        @Override
+        public Type<Travel> type() {
+            return TYPE;
+        }
+    }
+
+    /** Set by the client side to show the Beacon Path list. */
+    public static java.util.function.Consumer<BeaconList> beaconListHandler = list -> {};
+
     public record Choose(String id) implements CustomPacketPayload {
         public static final Type<Choose> TYPE = new Type<>(ThePale.id("boon_choose"));
         static final StreamCodec<RegistryFriendlyByteBuf, Choose> STREAM_CODEC = StreamCodec.composite(
@@ -70,6 +108,10 @@ public final class BoonPayloads {
         var registrar = event.registrar("1").optional();
         registrar.playToClient(Offer.TYPE, Offer.STREAM_CODEC, (payload, context) -> clientHandler.accept(payload));
         registrar.playToClient(State.TYPE, State.STREAM_CODEC, (payload, context) -> Pocket.clientRows = payload.pocketRows());
+        registrar.playToClient(BeaconList.TYPE, BeaconList.STREAM_CODEC, (payload, context) -> beaconListHandler.accept(payload));
+        registrar.playToServer(Travel.TYPE, Travel.STREAM_CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) BeaconPath.travel(player, payload.index());
+        });
         registrar.playToServer(Choose.TYPE, Choose.STREAM_CODEC, (payload, context) -> {
             ResourceLocation id = ResourceLocation.tryParse(payload.id());
             if (id != null && context.player() instanceof ServerPlayer player) {

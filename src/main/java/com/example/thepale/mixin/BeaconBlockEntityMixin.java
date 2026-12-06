@@ -49,6 +49,11 @@ public abstract class BeaconBlockEntityMixin implements BeaconFuel.Holder {
         return (int) Math.min(Short.MAX_VALUE, (ticks + 999) / 1000);
     }
 
+    @Override
+    public boolean thepale$lit() {
+        return levels > 0 && !beamSections.isEmpty();
+    }
+
     @Inject(method = "tick", at = @At("TAIL"))
     private static void thepale$tickFuel(Level level, BlockPos pos, BlockState state, BeaconBlockEntity beacon, CallbackInfo ci) {
         if (!level.isClientSide()) ((BeaconBlockEntityMixin) (Object) beacon).thepale$serverTick(level, pos);
@@ -92,5 +97,6 @@ public abstract class BeaconBlockEntityMixin implements BeaconFuel.Holder {
     @Inject(method = "createMenu", at = @At("RETURN"))
     private void thepale$bindMenu(int id, Inventory inventory, Player player, CallbackInfoReturnable<AbstractContainerMenu> cir) {
         if (cir.getReturnValue() instanceof BeaconFuel.Menu menu) menu.thepale$bind(thepale$fuel, this);
+        if (cir.getReturnValue() != null) com.example.thepale.boons.BeaconPath.remember(player, (BeaconBlockEntity) (Object) this);
     }
 }

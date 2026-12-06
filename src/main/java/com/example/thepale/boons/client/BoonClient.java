@@ -24,6 +24,7 @@ public final class BoonClient {
 
     public static void init() {
         BoonPayloads.clientHandler = BoonClient::onOffer;
+        BoonPayloads.beaconListHandler = list -> Minecraft.getInstance().setScreen(new BeaconPathScreen(list));
     }
 
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {

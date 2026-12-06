@@ -37,7 +37,7 @@ import org.slf4j.Logger;
  * </pre>
  * Instead of {@code attribute}: {@code "attributes": [{...}, ...]} (several per level), {@code "item"} with {@code "count"}
  * (a gift; {@code max_level} 0), {@code "loot_table"} (a gift from a loot table) or {@code "special"} ({@code lifesteal},
- * {@code second_wind}, {@code long_potions}, {@code deep_pockets}). {@code "weight"} (default 10) makes a boon more or less likely within its
+ * {@code second_wind}, {@code long_potions}, {@code deep_pockets}, {@code beacon_path}). {@code "weight"} (default 10) makes a boon more or less likely within its
  * rarity, {@code "enabled": false} takes it out. Names and descriptions come from the language files:
  * {@code boon.<namespace>.<name>} and {@code boon.<namespace>.<name>.desc}.
  */
@@ -108,7 +108,7 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
         } else if (json.has("special")) {
             kind = "special";
             special = GsonHelper.getAsString(json, "special");
-            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets").contains(special)) {
+            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets", "beacon_path").contains(special)) {
                 throw new IllegalArgumentException("unknown special \"" + special + "\"");
             }
         } else {

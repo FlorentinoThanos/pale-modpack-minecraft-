@@ -129,5 +129,19 @@
   "message.thepale.boon.blood_moon": "You survived the blood moon! Pick a boon (%s of %s)",
   "screen.thepale.boons.rarity.legendary": "Legendary",
   "boon.thepale.hardened": "Hardened",
-  "boon.thepale.hardened.desc": "You freeze and overheat 15% slower (Cold Sweat)."
+  "boon.thepale.hardened.desc": "You freeze and overheat 15% slower (Cold Sweat).",
+  "boon.thepale.beacon_path": "Beacon Path",
+  "boon.thepale.beacon_path.desc": "Stand on a lit beacon and sneak: go to any lit beacon you have opened. Once every 5 minutes.",
+  "screen.thepale.beacon_path.title": "Beacon Path",
+  "screen.thepale.beacon_path.hint": "Where to?",
+  "screen.thepale.beacon_path.none": "You haven't opened any other beacon yet",
+  "screen.thepale.beacon_path.cooldown": "Ready again in %sm %ss",
+  "screen.thepale.beacon_path.unnamed": "Beacon",
+  "screen.thepale.beacon_path.overworld": "Overworld",
+  "screen.thepale.beacon_path.nether": "Nether",
+  "screen.thepale.beacon_path.end": "End",
+  "message.thepale.beacon_path.stand": "Stand on a lit beacon",
+  "message.thepale.beacon_path.cooldown": "Beacon Path is ready in %s s",
+  "message.thepale.beacon_path.gone": "That beacon is gone",
+  "message.thepale.beacon_path.dark": "That beacon isn't lit"
 }
