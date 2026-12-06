@@ -14,6 +14,7 @@ public final class BoonEffects {
     public static final String LIFESTEAL = "lifesteal";
     public static final String SECOND_WIND = "second_wind";
     public static final String PALE_WARD = "pale_ward";
+    public static final String LONG_POTIONS = "long_potions";
 
     /** Health back per level, as a part of the damage dealt. */
     private static final float LIFESTEAL_PER_LEVEL = 0.05F;
@@ -44,6 +45,21 @@ public final class BoonEffects {
             if (level > 0 && event.getNewDamage() > 0) {
                 player.heal(event.getNewDamage() * LIFESTEAL_PER_LEVEL * level);
             }
+        }
+    }
+
+    /** Long Potions: a drunk potion's effects last twice as long (the extra time is added on top). */
+    public static void onUseFinish(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(event.getItem().getItem() instanceof net.minecraft.world.item.PotionItem)) return;
+        if (level(player, LONG_POTIONS) <= 0) return;
+        net.minecraft.world.item.alchemy.PotionContents contents = event.getItem().get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+        if (contents == null) return;
+        for (MobEffectInstance drunk : contents.getAllEffects()) {
+            if (drunk.getEffect().value().isInstantenous()) continue;
+            MobEffectInstance active = player.getEffect(drunk.getEffect());
+            if (active == null || active.isInfiniteDuration() || active.getAmplifier() != drunk.getAmplifier()) continue;
+            player.addEffect(new MobEffectInstance(drunk.getEffect(), active.getDuration() + drunk.getDuration(), active.getAmplifier(),
+                    active.isAmbient(), active.isVisible(), active.showIcon()));
         }
     }
 

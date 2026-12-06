@@ -72,6 +72,7 @@ public final class ThePale {
         NeoForge.EVENT_BUS.addListener(Boons::onRespawn);
         NeoForge.EVENT_BUS.addListener(Boons::onClone);
         NeoForge.EVENT_BUS.addListener(BoonEffects::onDamage);
+        NeoForge.EVENT_BUS.addListener(BoonEffects::onUseFinish);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, BoonEffects::onDeath);
     }
 

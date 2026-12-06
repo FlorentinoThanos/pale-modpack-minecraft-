@@ -122,5 +122,7 @@
   "boon.thepale.cold_tolerance": "Hardened",
   "boon.thepale.cold_tolerance.desc": "You freeze 15% slower (Cold Sweat).",
   "boon.thepale.heat_tolerance": "Heat Adapted",
-  "boon.thepale.heat_tolerance.desc": "You overheat 15% slower (Cold Sweat)."
+  "boon.thepale.heat_tolerance.desc": "You overheat 15% slower (Cold Sweat).",
+  "boon.thepale.long_potions": "Long Potions",
+  "boon.thepale.long_potions.desc": "Potions you drink last twice as long."
 }
