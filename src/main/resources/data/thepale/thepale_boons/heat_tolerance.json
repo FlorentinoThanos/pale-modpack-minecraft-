@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:magma_cream",
+  "attribute": "cold_sweat:heat_dampening",
+  "amount": 0.15,
+  "operation": "add_value"
+}

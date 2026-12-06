@@ -118,5 +118,9 @@
   "boon.thepale.insight_book.desc": "A random Insight I–III book.",
   "boon.thepale.enchanted_apple": "Enchanted Apple",
   "boon.thepale.enchanted_apple.desc": "An enchanted golden apple.",
-  "screen.thepale.boons.new": "New, up to level %s"
+  "screen.thepale.boons.new": "New, up to level %s",
+  "boon.thepale.cold_tolerance": "Hardened",
+  "boon.thepale.cold_tolerance.desc": "You freeze 15% slower (Cold Sweat).",
+  "boon.thepale.heat_tolerance": "Heat Adapted",
+  "boon.thepale.heat_tolerance.desc": "You overheat 15% slower (Cold Sweat)."
 }

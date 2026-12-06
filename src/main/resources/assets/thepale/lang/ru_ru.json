@@ -101,5 +101,9 @@
   "boon.thepale.insight_book.desc": "Случайная книга «Озарение» I–III.",
   "boon.thepale.enchanted_apple": "Зачарованное яблоко",
   "boon.thepale.enchanted_apple.desc": "Зачарованное золотое яблоко.",
-  "screen.thepale.boons.new": "Новый, до %s ур."
+  "screen.thepale.boons.new": "Новый, до %s ур.",
+  "boon.thepale.cold_tolerance": "Закалка",
+  "boon.thepale.cold_tolerance.desc": "Замерзаешь на 15% медленнее (Cold Sweat).",
+  "boon.thepale.heat_tolerance": "Привычка к жаре",
+  "boon.thepale.heat_tolerance.desc": "Перегреваешься на 15% медленнее (Cold Sweat)."
 }
