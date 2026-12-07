@@ -9,6 +9,8 @@ uniform sampler2D SceneDepth;  // the level's depth buffer
 uniform sampler2D DhDepth;     // Distant Horizons' depth buffer, read only if UseDh is set
 uniform sampler2D Field;       // r: how far out (effective radius) past where the fog starts; g: how far, sideways, the nearest fog may be
 uniform sampler2D Noise;       // r: value noise; g: the same, offset by (37, 17) (the next slice up)
+uniform sampler2D WaterMask;   // r per block around the camera: 0 unknown, 0.5 land, 1 open water at sea level (PaleWaterMask)
+uniform vec2 MaskOrigin;       // the camera's position from the mask's corner, in blocks
 
 uniform mat4 InvViewProj;      // clip space to camera-relative world space
 uniform mat4 InvDhViewProj;    // the same for Distant Horizons' projection
@@ -122,6 +124,20 @@ float sceneDistance() {
     return along;
 }
 
+/**
+ * {@return whether the block this camera-relative point is over is land, as far as the water mask knows} Land level
+ * with the sea stops a view ray right at the sea's height, just like water does, so the depth alone can't tell them apart.
+ */
+bool knownLand(vec3 p) {
+    ivec2 cell = ivec2(floor(MaskOrigin + p.xz));
+    ivec2 size = textureSize(WaterMask, 0);
+    if (cell.x < 0 || cell.y < 0 || cell.x >= size.x || cell.y >= size.y) {
+        return false;
+    }
+    float value = texelFetch(WaterMask, cell, 0).r;
+    return value > 0.25 && value < 0.75;
+}
+
 /** A fixed, even scatter of 0 to 1 per pixel, so the steps start staggered instead of in bands. */
 float interleavedGradientNoise(vec2 pixel) {
     return fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));
@@ -182,7 +198,8 @@ void main() {
     // chunks that are drawn (no scene at all). Ground seen further along than the surface is dry land below sea level,
     // like a cave mouth, a ravine or a pit, and must not reflect the steam.
     float surfaceSlack = max(1.0, 0.3 / -dir.y) + 0.004 * sea;
-    bool water = sea < MAX_DISTANCE && scene > sea - surfaceSlack && (scene < sea + surfaceSlack || scene > 1.0e6);
+    bool water = sea < MAX_DISTANCE && scene > sea - surfaceSlack && (scene < sea + surfaceSlack || scene > 1.0e6)
+            && !knownLand(dir * sea);
     end = min(end, sea);
     float start = 0.0;
     if (CameraY > Heights.z) {

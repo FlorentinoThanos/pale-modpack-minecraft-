@@ -58,9 +58,11 @@ public final class PaleSteam {
     private static final int DH_DEPTH_UNIT = 13;
     private static final int FIELD_UNIT = 14;
     private static final int NOISE_UNIT = 15;
+    /** Past the 16 every fragment shader may sample, but well within the 48 units GL 3.2 has in all. */
+    private static final int WATER_UNIT = 16;
     /** For uploads. */
     static final int SCRATCH_UNIT = 15;
-    private static final int[] UNITS = {DEPTH_UNIT, DH_DEPTH_UNIT, FIELD_UNIT, NOISE_UNIT};
+    private static final int[] UNITS = {DEPTH_UNIT, DH_DEPTH_UNIT, FIELD_UNIT, NOISE_UNIT, WATER_UNIT};
     private static final int[] COMPOSITE_UNITS = {DEPTH_UNIT};
 
     /** Top of the sea: water fills up to y = 62 and its surface sits a little below the block top. */
@@ -113,6 +115,7 @@ public final class PaleSteam {
     private static int uHeights;
     private static int uFogColor;
     private static int uFarColor;
+    private static int uMaskOrigin;
 
     private static final Snapshot SNAPSHOT = new Snapshot();
     private static final FloatBuffer MATRIX = MemoryUtil.memAllocFloat(16);
@@ -127,6 +130,7 @@ public final class PaleSteam {
     /** The resources were reloaded (maybe a new resource pack): build the shaders again on next use. */
     static void onResourcesReloaded() {
         deletePrograms();
+        PaleWaterMask.reset();
         failed = false;
         toldPlayer = false;
         loggedFirst = false;
@@ -188,6 +192,8 @@ public final class PaleSteam {
             noiseTexture = makeNoiseTexture();
         }
 
+        PaleWaterMask.update(mc.level, pos.x, pos.z);
+
         Matrix4f viewProj = new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix());
         Matrix4f inverse = new Matrix4f(viewProj).invert();
         int dhDepth = DhDepth.texture();
@@ -207,6 +213,7 @@ public final class PaleSteam {
             bindTexture(DH_DEPTH_UNIT, dhDepth == 0 ? main.getDepthTextureId() : dhDepth);
             bindTexture(FIELD_UNIT, PaleSteamField.texture());
             bindTexture(NOISE_UNIT, noiseTexture);
+            bindTexture(WATER_UNIT, PaleWaterMask.texture());
 
             setMatrix(uInvViewProj, inverse);
             setMatrix(uInvDhViewProj, dhInverse);
@@ -228,6 +235,7 @@ public final class PaleSteam {
             Vector3f lit = PaleFog.litColor();
             GL20.glUniform3f(uFogColor, Math.max(lit.x(), MOONLIT_RED), Math.max(lit.y(), MOONLIT_GREEN), Math.max(lit.z(), MOONLIT_BLUE));
             GL20.glUniform3f(uFarColor, normalRed, normalGreen, normalBlue);
+            GL20.glUniform2f(uMaskOrigin, (float) (pos.x - PaleWaterMask.originX()), (float) (pos.z - PaleWaterMask.originZ()));
 
             GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, 3);
             rendered = true;
@@ -440,6 +448,7 @@ public final class PaleSteam {
         GL20.glUniform1i(GL20.glGetUniformLocation(steamProgram, "DhDepth"), DH_DEPTH_UNIT);
         GL20.glUniform1i(GL20.glGetUniformLocation(steamProgram, "Field"), FIELD_UNIT);
         GL20.glUniform1i(GL20.glGetUniformLocation(steamProgram, "Noise"), NOISE_UNIT);
+        GL20.glUniform1i(GL20.glGetUniformLocation(steamProgram, "WaterMask"), WATER_UNIT);
         uInvViewProj = GL20.glGetUniformLocation(steamProgram, "InvViewProj");
         uInvDhViewProj = GL20.glGetUniformLocation(steamProgram, "InvDhViewProj");
         uUseDh = GL20.glGetUniformLocation(steamProgram, "UseDh");
@@ -454,6 +463,7 @@ public final class PaleSteam {
         uHeights = GL20.glGetUniformLocation(steamProgram, "Heights");
         uFogColor = GL20.glGetUniformLocation(steamProgram, "FogColor");
         uFarColor = GL20.glGetUniformLocation(steamProgram, "FarColor");
+        uMaskOrigin = GL20.glGetUniformLocation(steamProgram, "MaskOrigin");
         GL20.glUseProgram(compositeProgram);
         GL20.glUniform1i(GL20.glGetUniformLocation(compositeProgram, "Steam"), DEPTH_UNIT);
         GL20.glUseProgram(previousProgram);
