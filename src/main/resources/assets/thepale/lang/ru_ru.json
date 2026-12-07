@@ -115,6 +115,7 @@
   "screen.thepale.beacon.left": "%s д. %s ч.",
   "screen.thepale.beacon.empty": "Нет топлива",
   "screen.thepale.beacon.needs_level": "Нужен 4 ур.",
+  "message.thepale.boon.early": "День %s в Бледноте. Выбери дар",
   "message.thepale.boon.blood_moon": "Ты пережил кровавую луну! Выбор дара (%s из %s)",
   "screen.thepale.boons.rarity.legendary": "Легендарный",
   "boon.thepale.hardened": "Закалка",

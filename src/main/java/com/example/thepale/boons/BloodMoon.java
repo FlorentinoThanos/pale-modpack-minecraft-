@@ -21,8 +21,7 @@ import org.slf4j.Logger;
 /**
  * Blood moons (Enhanced Celestials 2) and boons.
  * <ul>
- * <li>Blood moons on the nights of days 1, 3 and 7 (counted from 0, the day the world starts), then one a week (days
- * 14, 21, ...); each is booked the day before.
+ * <li>One blood moon a week: on every seventh day's night (days 7, 14, ...) a blood moon is booked the day before.
  * The mod's own random blood moons are switched off by our data (lunar/event_probability/blood_moon.json); the rare
  * super blood moon still comes by chance.</li>
  * <li>A player who is in the world when a blood moon (or super blood moon) starts, or joins during it, and doesn't die
@@ -34,8 +33,6 @@ public final class BloodMoon {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final int REWARDED = 10;
     public static final int EVERY_DAYS = 7;
-    /** The first blood moons come sooner, so the first boons don't take a week (day 7 is also the weekly one). */
-    private static final long[] EARLY_DAYS = {1, 3};
     private static final String EC2 = "enhancedcelestials2core";
     private static final String BLOOD_MOON = "enhancedcelestials2defaultlunarevents:blood_moon";
 
@@ -121,17 +118,10 @@ public final class BloodMoon {
         if (schedule.lastDay == day) return;
         schedule.lastDay = day;
         schedule.setDirty();
-        if (!isBloodMoonDay(day + 1)) return;
+        if ((day + 1) % EVERY_DAYS != 0) return;
         String command = EC2 + " scheduleLunarEvent insert " + BLOOD_MOON + " 1";
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput().withPermission(4), command);
         LOGGER.info("[thepale] Booked a blood moon for day {}", day + 1);
-    }
-
-    static boolean isBloodMoonDay(long day) {
-        for (long early : EARLY_DAYS) {
-            if (day == early) return true;
-        }
-        return day > 0 && day % EVERY_DAYS == 0;
     }
 
     /** The last day the schedule was looked at. */

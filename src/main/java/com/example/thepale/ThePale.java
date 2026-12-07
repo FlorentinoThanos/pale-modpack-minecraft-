@@ -80,6 +80,7 @@ public final class ThePale {
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.BeaconPath::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.TreasureSense::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.BloodMoon::onServerTick);
+        NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.EarlyBoons::onServerTick);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.Pocket::onPickup);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.example.thepale.boons.Pocket::onDrops);
         NeoForge.EVENT_BUS.addListener(com.example.thepale.boons.Pocket::onClone);

@@ -132,6 +132,7 @@
   "screen.thepale.beacon.left": "%sd %sh",
   "screen.thepale.beacon.empty": "No fuel",
   "screen.thepale.beacon.needs_level": "Needs level 4",
+  "message.thepale.boon.early": "Day %s in the Pale. Pick a boon",
   "message.thepale.boon.blood_moon": "You survived the blood moon! Pick a boon (%s of %s)",
   "screen.thepale.boons.rarity.legendary": "Legendary",
   "boon.thepale.hardened": "Hardened",

@@ -17,7 +17,8 @@ public final class BoonData {
             Codec.INT.optionalFieldOf("blood_moons", 0).forGetter(data -> data.bloodMoons),
             Codec.BOOL.optionalFieldOf("blood_mark", false).forGetter(data -> data.bloodMark),
             KnownBeacon.CODEC.listOf().optionalFieldOf("beacons", List.of()).forGetter(data -> data.beacons),
-            Codec.LONG.optionalFieldOf("beacon_path_ready", 0L).forGetter(data -> data.beaconPathReady)
+            Codec.LONG.optionalFieldOf("beacon_path_ready", 0L).forGetter(data -> data.beaconPathReady),
+            Codec.INT.optionalFieldOf("early_boons", 0).forGetter(data -> data.earlyBoons)
     ).apply(instance, BoonData::new));
 
     /** A beacon the player has opened: where it is and what it was called then. */
@@ -38,13 +39,15 @@ public final class BoonData {
     /** Beacons the player has opened, for the Beacon Path boon; and when it may be used again. */
     final List<KnownBeacon> beacons = new ArrayList<>();
     long beaconPathReady;
+    /** How many of the early boons (EarlyBoons) the player has been offered. */
+    int earlyBoons;
 
     public BoonData() {
-        this(Map.of(), List.of(), 0L, 0, false, List.of(), 0L);
+        this(Map.of(), List.of(), 0L, 0, false, List.of(), 0L, 0);
     }
 
     private BoonData(Map<ResourceLocation, Integer> levels, List<List<ResourceLocation>> offers, long secondWindReady,
-            int bloodMoons, boolean bloodMark, List<KnownBeacon> beacons, long beaconPathReady) {
+            int bloodMoons, boolean bloodMark, List<KnownBeacon> beacons, long beaconPathReady, int earlyBoons) {
         this.levels = new LinkedHashMap<>(levels);
         this.offers = new ArrayList<>();
         offers.forEach(offer -> this.offers.add(new ArrayList<>(offer)));
@@ -53,10 +56,11 @@ public final class BoonData {
         this.bloodMark = bloodMark;
         this.beacons.addAll(beacons);
         this.beaconPathReady = beaconPathReady;
+        this.earlyBoons = earlyBoons;
     }
 
     public BoonData copy() {
-        return new BoonData(levels, offers, secondWindReady, bloodMoons, bloodMark, beacons, beaconPathReady);
+        return new BoonData(levels, offers, secondWindReady, bloodMoons, bloodMark, beacons, beaconPathReady, earlyBoons);
     }
 
     public int level(ResourceLocation id) {
@@ -82,5 +86,6 @@ public final class BoonData {
         secondWindReady = 0L;
         bloodMoons = 0;
         bloodMark = false;
+        earlyBoons = 0;
     }
 }
