@@ -11,5 +11,6 @@ import net.neoforged.neoforge.common.NeoForge;
 public class PaleStoreClient {
     public PaleStoreClient(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(XpHud::onRenderLayer);
+        NeoForge.EVENT_BUS.addListener(LockedResultOverlay::onRender);
     }
 }
