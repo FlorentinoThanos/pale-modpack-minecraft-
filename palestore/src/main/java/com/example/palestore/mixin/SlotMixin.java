@@ -2,7 +2,6 @@ package com.example.palestore.mixin;
 
 import com.example.palestore.ShopOffers;
 import com.example.palestore.Unlocks;
-import com.example.palestore.client.ClientUnlocks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +25,14 @@ public abstract class SlotMixin {
     private void palestore$hideLockedCraftResult(CallbackInfoReturnable<ItemStack> cir) {
         if (!((Object) this instanceof ResultSlot resultSlot)) return;
 
+        // Only the server decides. It already sends the client an empty result while the recipe is locked, so the
+        // client hiding it too only went wrong: with a stale unlock list the result was there to take but not drawn.
+        Player owner = ((ResultSlotAccessor) (Object) resultSlot).palestore$getPlayer();
+        if (!(owner instanceof ServerPlayer serverPlayer)) return;
+
         ItemStack actual = this.container.getItem(this.index);
         ShopOffers.Offer offer = ShopOffers.byResult(actual).orElse(null);
         if (offer == null) return;
-
-        Player owner = ((ResultSlotAccessor) (Object) resultSlot).palestore$getPlayer();
-        boolean unlocked = owner instanceof ServerPlayer serverPlayer
-                ? Unlocks.has(serverPlayer, offer.id())
-                : ClientUnlocks.has(offer.id());
-        if (!unlocked) cir.setReturnValue(ItemStack.EMPTY);
+        if (!Unlocks.has(serverPlayer, offer.id())) cir.setReturnValue(ItemStack.EMPTY);
     }
 }
