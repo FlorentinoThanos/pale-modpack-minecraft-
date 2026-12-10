@@ -102,12 +102,12 @@ public final class BoonGameTests {
         helper.succeed();
     }
 
-    /** Day 3 of the world: both early boons (days 1 and 3) come, one every 100 ticks. */
+    /** Day 2 of the world: the boons of days 0 and 2 come, one every 100 ticks. */
     @GameTest(template = ARENA, batch = "early", timeoutTicks = 400)
     public static void earlyBoons(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         int before = Boons.data(player).offers().size();
-        helper.getLevel().getServer().overworld().setDayTime(3 * 24000L + 1000L);
-        helper.succeedWhen(() -> helper.assertTrue(Boons.data(player).offers().size() >= before + 2, "waiting for two early offers"));
+        helper.getLevel().getServer().overworld().setDayTime(2 * 24000L + 1000L);
+        helper.succeedWhen(() -> helper.assertTrue(Boons.data(player).offers().size() >= before + 2, "waiting for two scheduled offers"));
     }
 }

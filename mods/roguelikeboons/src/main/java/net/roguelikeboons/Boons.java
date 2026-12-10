@@ -56,8 +56,13 @@ public final class Boons {
 
     /** Queues one more choice of three for the player and shows it. */
     public static boolean offer(ServerPlayer player) {
+        return offer(player, Boon.Rarity.COMMON);
+    }
+
+    /** Queues a choice of three with no card below {@code lowest} (a lucky day: rare and up). */
+    public static boolean offer(ServerPlayer player, Boon.Rarity lowest) {
         BoonData data = data(player);
-        List<ResourceLocation> cards = BoonPool.draw(data, player.getRandom(), List.of());
+        List<ResourceLocation> cards = BoonPool.draw(data, player.getRandom(), List.of(), lowest);
         if (cards.isEmpty()) return false;
         data.offers().add(new ArrayList<>(cards));
         player.setData(DATA, data);
@@ -76,7 +81,10 @@ public final class Boons {
                     .filter(id -> BoonPool.get(id) != null && BoonPool.available(BoonPool.get(id), data))
                     .toList();
             if (keep.size() < offer.size()) {
-                offer = BoonPool.draw(data, player.getRandom(), keep);
+                // An offer without common cards (a lucky day's) is filled up without them too.
+                boolean noCommon = offer.stream().map(BoonPool::get)
+                        .allMatch(boon -> boon != null && boon.rarity() != Boon.Rarity.COMMON);
+                offer = BoonPool.draw(data, player.getRandom(), keep, noCommon ? Boon.Rarity.RARE : Boon.Rarity.COMMON);
                 data.offers().set(0, new ArrayList<>(offer));
             }
             if (!offer.isEmpty()) {

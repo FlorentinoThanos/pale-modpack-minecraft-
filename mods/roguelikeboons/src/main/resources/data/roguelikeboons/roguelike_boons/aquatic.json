@@ -1,0 +1,22 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:nautilus_shell",
+  "attributes": [
+    {
+      "attribute": "minecraft:generic.oxygen_bonus",
+      "amount": 0.5,
+      "operation": "add_value"
+    },
+    {
+      "attribute": "minecraft:generic.water_movement_efficiency",
+      "amount": 0.15,
+      "operation": "add_value"
+    },
+    {
+      "attribute": "minecraft:player.submerged_mining_speed",
+      "amount": 1.0,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

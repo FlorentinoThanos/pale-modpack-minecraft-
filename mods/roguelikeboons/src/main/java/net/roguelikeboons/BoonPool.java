@@ -37,7 +37,7 @@ import org.slf4j.Logger;
  * </pre>
  * Instead of {@code attribute}: {@code "attributes": [{...}, ...]} (several per level), {@code "item"} with {@code "count"}
  * (a gift; {@code max_level} 0), {@code "loot_table"} (a gift from a loot table) or {@code "special"} ({@code lifesteal},
- * {@code second_wind}, {@code long_potions}, {@code deep_pockets}, {@code beacon_path}, {@code undying_soul}, {@code treasure_sense}, {@code vein_miner}, {@code quick_digestion}, {@code endless_quiver}). {@code "weight"} (default 10) makes a boon more or less likely within its
+ * {@code second_wind}, {@code long_potions}, {@code deep_pockets}, {@code beacon_path}, {@code undying_soul}, {@code treasure_sense}, {@code vein_miner}, {@code quick_digestion}, {@code endless_quiver}, {@code golden_durability}). {@code "weight"} (default 10) makes a boon more or less likely within its
  * rarity, {@code "enabled": false} takes it out, {@code "requires_mods": [...]} keeps it only with those mods. Names and descriptions come from the language files:
  * {@code boon.<namespace>.<name>} and {@code boon.<namespace>.<name>.desc}.
  */
@@ -114,7 +114,7 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
         } else if (json.has("special")) {
             kind = "special";
             special = GsonHelper.getAsString(json, "special");
-            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets", "beacon_path", "undying_soul", "treasure_sense", "vein_miner", "quick_digestion", "endless_quiver").contains(special)) {
+            if (!Set.of(BoonEffects.LIFESTEAL, BoonEffects.SECOND_WIND, BoonEffects.LONG_POTIONS, "deep_pockets", "beacon_path", "undying_soul", "treasure_sense", "vein_miner", "quick_digestion", "endless_quiver", "golden_durability").contains(special)) {
                 throw new IllegalArgumentException("unknown special \"" + special + "\"");
             }
         } else {
@@ -148,13 +148,18 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
      * then a boon of that rarity by weight; if none is left at that rarity, any rarity.
      */
     public static List<ResourceLocation> draw(BoonData data, RandomSource random, List<ResourceLocation> keep) {
+        return draw(data, random, keep, Boon.Rarity.COMMON);
+    }
+
+    /** As {@link #draw(BoonData, RandomSource, List)}, with no cards below {@code lowest} (a lucky day: rare and up). */
+    public static List<ResourceLocation> draw(BoonData data, RandomSource random, List<ResourceLocation> keep, Boon.Rarity lowest) {
         List<ResourceLocation> picked = new ArrayList<>(keep);
         while (picked.size() < 3) {
             List<Boon> open = all().stream()
-                    .filter(boon -> !picked.contains(boon.id()) && available(boon, data))
+                    .filter(boon -> !picked.contains(boon.id()) && available(boon, data) && boon.rarity().ordinal() >= lowest.ordinal())
                     .toList();
             if (open.isEmpty()) break;
-            Boon.Rarity rarity = rollRarity(random);
+            Boon.Rarity rarity = rollRarity(random, lowest);
             List<Boon> ofRarity = open.stream().filter(boon -> boon.rarity() == rarity).toList();
             picked.add(byWeight(ofRarity.isEmpty() ? open : ofRarity, random).id());
         }
@@ -165,17 +170,21 @@ public final class BoonPool extends SimpleJsonResourceReloadListener {
         return !boon.isPerk() || data.level(boon.id()) < boon.maxLevel();
     }
 
-    private static Boon.Rarity rollRarity(RandomSource random) {
+    /** Rolls a rarity by the configured chances, leaving out those below {@code lowest} (the rest keep their proportions). */
+    private static Boon.Rarity rollRarity(RandomSource random, Boon.Rarity lowest) {
         double[] chances = BoonConfig.rarityChances();
         double total = 0;
-        for (double chance : chances) total += chance;
-        if (total <= 0) return Boon.Rarity.COMMON;
+        for (Boon.Rarity rarity : Boon.Rarity.values()) {
+            if (rarity.ordinal() >= lowest.ordinal()) total += chances[rarity.ordinal()];
+        }
+        if (total <= 0) return lowest;
         double roll = random.nextDouble() * total;
         for (Boon.Rarity rarity : Boon.Rarity.values()) {
+            if (rarity.ordinal() < lowest.ordinal()) continue;
             roll -= chances[rarity.ordinal()];
             if (roll < 0) return rarity;
         }
-        return Boon.Rarity.COMMON;
+        return lowest;
     }
 
     private static Boon byWeight(List<Boon> from, RandomSource random) {

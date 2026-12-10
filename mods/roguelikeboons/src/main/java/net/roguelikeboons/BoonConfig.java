@@ -8,7 +8,10 @@ public final class BoonConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.IntValue LEVELS_LOST_ON_DEATH;
     private static final ModConfigSpec.ConfigValue<List<? extends Double>> RARITY_CHANCES;
-    private static final ModConfigSpec.ConfigValue<List<? extends Integer>> EARLY_DAYS;
+    private static final ModConfigSpec.ConfigValue<List<? extends Integer>> SCHEDULE_DAYS;
+    private static final ModConfigSpec.IntValue SCHEDULE_THEN_EVERY;
+    private static final ModConfigSpec.ConfigValue<List<? extends Integer>> LUCKY_DAYS;
+    private static final ModConfigSpec.IntValue LUCKY_EVERY;
     private static final ModConfigSpec.BooleanValue BLOOD_MOON_SCHEDULE;
     private static final ModConfigSpec.IntValue BLOOD_MOON_EVERY_DAYS;
     private static final ModConfigSpec.IntValue BLOOD_MOON_REWARDS;
@@ -29,11 +32,23 @@ public final class BoonConfig {
                         "The chance of each card being common, rare, epic and legendary, in that order (weights: they need not",
                         "add up to 100). Within a rarity each boon's \"weight\" in its file decides.")
                 .defineList("rarityChances", List.of(75.0, 19.0, 5.0, 1.0), () -> 1.0, value -> value instanceof Number n && n.doubleValue() >= 0);
-        EARLY_DAYS = builder
+        builder.pop();
+
+        builder.push("schedule");
+        SCHEDULE_DAYS = builder
                 .comment(
-                        "Days of the world (counted from 0, the day it starts) on which every player gets a free choice, without a",
-                        "blood moon. A player who joins later gets the ones already past. Empty list: none.")
-                .defineListAllowEmpty("earlyDays", List.of(1, 3), () -> 1, value -> value instanceof Integer i && i >= 0);
+                        "Days of the world (counted from 0, the day it starts, as /time query day shows) on which every player gets",
+                        "a choice of boons. A player who joins later gets the ones already past, one every 5 seconds.")
+                .defineListAllowEmpty("days", List.of(0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20), () -> 0, value -> value instanceof Integer i && i >= 0);
+        SCHEDULE_THEN_EVERY = builder
+                .comment("After the last of those days, a choice every this many days (5: days 25, 30, 35, ...). 0: no more.")
+                .defineInRange("thenEvery", 5, 0, 1000);
+        LUCKY_DAYS = builder
+                .comment("Lucky days: that day's choice has no common cards (rare, epic and legendary only).")
+                .defineListAllowEmpty("luckyDays", List.of(20), () -> 20, value -> value instanceof Integer i && i >= 0);
+        LUCKY_EVERY = builder
+                .comment("Every this many days is lucky too (50: days 50, 100, 150, ...), when a choice falls on it. 0: none.")
+                .defineInRange("luckyEvery", 50, 0, 100000);
         builder.pop();
 
         builder.push("bloodMoon");
@@ -49,7 +64,7 @@ public final class BoonConfig {
         BLOOD_MOON_REWARDS = builder
                 .comment("A player who survives a blood moon (is there when it starts or joins during it, and doesn't die before it",
                         "ends) gets a choice; only for this many blood moons. 0: no rewards.")
-                .defineInRange("rewards", 10, 0, 10000);
+                .defineInRange("rewards", 0, 0, 10000);
         builder.pop();
 
         builder.push("treasureSense");
@@ -83,9 +98,21 @@ public final class BoonConfig {
         return chances;
     }
 
-    /** {@return the early boon days, in ascending order} */
-    public static long[] earlyDays() {
-        return get(EARLY_DAYS).stream().mapToLong(Integer::longValue).sorted().toArray();
+    /** {@return the listed boon days, in ascending order, without repeats} */
+    public static long[] scheduleDays() {
+        return get(SCHEDULE_DAYS).stream().mapToLong(Integer::longValue).sorted().distinct().toArray();
+    }
+
+    public static int scheduleThenEvery() {
+        return get(SCHEDULE_THEN_EVERY);
+    }
+
+    public static long[] luckyDays() {
+        return get(LUCKY_DAYS).stream().mapToLong(Integer::longValue).toArray();
+    }
+
+    public static int luckyEvery() {
+        return get(LUCKY_EVERY);
     }
 
     public static boolean bloodMoonSchedule() {

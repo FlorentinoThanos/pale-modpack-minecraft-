@@ -15,8 +15,11 @@ public final class BoonEffects {
     public static final String SECOND_WIND = "second_wind";
     public static final String LONG_POTIONS = "long_potions";
 
-    /** Health back per level, as a part of the damage dealt. */
-    private static final float LIFESTEAL_PER_LEVEL = 0.05F;
+    /** Vampirism: the part of the damage dealt that comes back as food and as saturation, at level 1 and per level after. */
+    private static final float LIFESTEAL_FIRST = 0.25F;
+    private static final float LIFESTEAL_PER_LEVEL = 0.20F;
+    /** Food points owed below one whole point, per player (food is counted in whole points, saturation isn't). */
+    private static final java.util.Map<java.util.UUID, Float> FOOD_OWED = new java.util.HashMap<>();
     private static final long SECOND_WIND_COOLDOWN = 20 * 60 * 10;
 
     private BoonEffects() {}
@@ -35,9 +38,26 @@ public final class BoonEffects {
         if (event.getSource().getEntity() instanceof ServerPlayer player && event.getEntity() != player) {
             int level = level(player, LIFESTEAL);
             if (level > 0 && event.getNewDamage() > 0) {
-                player.heal(event.getNewDamage() * LIFESTEAL_PER_LEVEL * level);
+                feed(player, event.getNewDamage() * (LIFESTEAL_FIRST + LIFESTEAL_PER_LEVEL * (level - 1)));
             }
         }
+    }
+
+    /**
+     * Vampirism: {@code amount} goes both to the food bar and to saturation (1:1). 8 damage at level 1 (25%) is 2 food
+     * and 2 saturation. Saturation can't go above the food level, as in vanilla.
+     */
+    static void feed(ServerPlayer player, float amount) {
+        net.minecraft.world.food.FoodData food = player.getFoodData();
+        float owed = FOOD_OWED.getOrDefault(player.getUUID(), 0.0F) + amount;
+        int whole = (int) owed;
+        FOOD_OWED.put(player.getUUID(), owed - whole);
+        if (whole > 0) food.setFoodLevel(Math.min(20, food.getFoodLevel() + whole));
+        food.setSaturation(Math.min(food.getFoodLevel(), food.getSaturationLevel() + amount));
+    }
+
+    public static void onLoggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        FOOD_OWED.remove(event.getEntity().getUUID());
     }
 
     /** Long Potions: a drunk potion's effects last twice as long (the extra time is added on top). */

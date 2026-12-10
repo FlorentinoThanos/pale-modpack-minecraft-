@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "InventoryMenuMixin",
-    "ProjectileWeaponItemMixin"
+    "ProjectileWeaponItemMixin",
+    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1
