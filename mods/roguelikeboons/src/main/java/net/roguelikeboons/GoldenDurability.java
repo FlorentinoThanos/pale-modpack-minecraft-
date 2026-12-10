@@ -9,7 +9,8 @@ import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Tiers;
 
 /**
- * Rare boon Gold as Diamond: the player's golden tools, weapons and armor wear out as slowly as diamond ones. Each time
+ * Rare boon Gold as Diamond. Level 1: the player's golden tools, weapons and armor wear out as slowly as diamond ones.
+ * Level 2 adds Haste I while a golden tool or weapon is in the main hand. Each time
  * such an item would lose durability, it does so only with the chance golden durability / diamond durability (tools
  * 32 / 1561, armor 7 / 33), so on average it lasts as long as diamond (Unbreaking still counts on top). See
  * {@code ItemStackMixin}.
@@ -34,6 +35,34 @@ public final class GoldenDurability {
 
     public static void exit() {
         if (depth > 0) depth--;
+    }
+
+    /** Players we gave Haste to (so a beacon's or a potion's Haste is never taken away). */
+    private static final java.util.Set<java.util.UUID> HASTED = new java.util.HashSet<>();
+
+    /** Level 2: Haste I with a golden tool in the main hand, topped up long before the icon would start blinking. */
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 10 != 3) return;
+        boolean golden = Boons.data(player).level(BOON) >= 2
+                && player.getMainHandItem().getItem() instanceof TieredItem tiered && tiered.getTier() == Tiers.GOLD;
+        net.minecraft.world.effect.MobEffectInstance haste = player.getEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED);
+        boolean ours = HASTED.contains(player.getUUID());
+        if (golden) {
+            if (haste == null || (ours && haste.getAmplifier() == 0 && haste.getDuration() < 300)) {
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SPEED, 600, 0, true, false, true));
+                HASTED.add(player.getUUID());
+            }
+        } else if (ours) {
+            HASTED.remove(player.getUUID());
+            if (haste != null && haste.getAmplifier() == 0 && haste.isAmbient()) player.removeEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED);
+        }
+    }
+
+    public static void onLoggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (HASTED.remove(event.getEntity().getUUID())) {
+            net.minecraft.world.effect.MobEffectInstance haste = event.getEntity().getEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED);
+            if (haste != null && haste.getAmplifier() == 0 && haste.isAmbient()) event.getEntity().removeEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED);
+        }
     }
 
     /** A call another mod cut short (no exit) mustn't leave the count stuck: calls never span ticks. */

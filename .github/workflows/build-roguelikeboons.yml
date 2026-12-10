@@ -34,7 +34,8 @@ jobs:
               echo "$j" >> dist/mixin-check.txt
               javap -p -cp "$j" net.minecraft.world.item.ProjectileWeaponItem >> dist/mixin-check.txt
               javap -p -cp "$j" net.minecraft.world.item.ItemStack | grep -i "hurtAndBreak\|damageItem" >> dist/mixin-check.txt || true
-              javap -p -cp "$j" net.minecraft.world.food.FoodData >> dist/mixin-check.txt || true
+              unzip -p "$j" net/minecraft/world/entity/ai/attributes/Attributes.class | strings | grep -E "oxygen_bonus|water_movement_efficiency|submerged_mining_speed" >> dist/mixin-check.txt || true
+              unzip -p "$j" net/minecraft/world/item/Items.class | strings | grep -E "^turtle_scute$" >> dist/mixin-check.txt || true
               break
             fi
           done
