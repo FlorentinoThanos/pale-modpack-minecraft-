@@ -25,6 +25,11 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew && ./gradlew build --no-daemon
+      - name: Check mixin targets
+        run: |
+          jar=$(find build ~/.gradle -name 'minecraft-*.jar' -o -name 'neoforge-*-merged.jar' -o -name '*minecraft*joined*.jar' 2>/dev/null | head -20)
+          echo "$jar"
+          for j in $jar; do javap -p -cp "$j" net.minecraft.world.item.ProjectileWeaponItem 2>/dev/null | grep useAmmo && break; done || true
       - uses: actions/upload-artifact@v4
         with:
           name: roguelikeboons-jar

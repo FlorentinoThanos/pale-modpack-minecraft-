@@ -4,7 +4,8 @@
   "package": "net.roguelikeboons.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "InventoryMenuMixin"
+    "InventoryMenuMixin",
+    "ProjectileWeaponItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

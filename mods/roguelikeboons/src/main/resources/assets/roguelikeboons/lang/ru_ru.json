@@ -93,5 +93,7 @@
   "message.roguelikeboons.treasure_sense.cooldown": "Чутьё кладоискателя восстановится через %s с",
   "message.roguelikeboons.treasure_sense.none": "У тебя нет Чутья кладоискателя",
   "boon.roguelikeboons.quick_digestion": "Быстрое пищеварение",
-  "boon.roguelikeboons.quick_digestion.desc": "Насыщение от еды превращается в здоровье в 5 раз быстрее и при любом голоде: любая еда лечит почти сразу."
+  "boon.roguelikeboons.quick_digestion.desc": "Насыщение от еды превращается в здоровье в 5 раз быстрее и при любом голоде: любая еда лечит почти сразу.",
+  "boon.roguelikeboons.endless_quiver": "Бесконечный колчан",
+  "boon.roguelikeboons.endless_quiver.desc": "Лук с Бесконечностью не тратит и стрелы с эффектами: зелья, спектральные и стрелы из модов. Хватит одной стрелы яда."
 }
