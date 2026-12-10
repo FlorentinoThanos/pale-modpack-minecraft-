@@ -1,0 +1,5 @@
+{
+  "rarity": "epic",
+  "icon": "minecraft:enchanted_book",
+  "loot_table": "roguelikeboons:boons/sharpness_book"
+}

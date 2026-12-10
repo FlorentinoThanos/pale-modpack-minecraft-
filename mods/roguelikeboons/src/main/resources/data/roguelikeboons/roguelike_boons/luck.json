@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:rabbit_foot",
+  "attribute": "minecraft:generic.luck",
+  "amount": 1,
+  "operation": "add_value"
+}

@@ -1,0 +1,8 @@
+{
+  "requires_mods": [
+    "palestore"
+  ],
+  "rarity": "rare",
+  "icon": "minecraft:enchanted_book",
+  "loot_table": "roguelikeboons:boons/insight_book"
+}

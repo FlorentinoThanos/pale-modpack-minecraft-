@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Automated tests (GameTest): a second mod, only for gradle runs; never in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    mods {
+        roguelikeboons {
+            sourceSet(sourceSets.main)
+        }
+        roguelikeboons_gametest {
+            sourceSet(sourceSets.gametest)
+        }
+    }
+
+    runs {
+        client {
+            client()
+            loadedMods = [mods.roguelikeboons]
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            loadedMods = [mods.roguelikeboons]
+        }
+        // gradlew runGameTestServer: the tests in src/gametest, on a server without graphics.
+        gameTestServer {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'roguelikeboons_gametest'
+        }
+    }
+}
+
+processResources {
+    def props = [
+            minecraft_version: minecraft_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version,
+            mod_description  : mod_description
+    ]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << "-Xlint:deprecation"
+    options.encoding = 'UTF-8'
+}
+

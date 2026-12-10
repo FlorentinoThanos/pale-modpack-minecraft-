@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:shield",
+  "attribute": "minecraft:generic.knockback_resistance",
+  "amount": 0.1,
+  "operation": "add_value"
+}

@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "roguelikeboons_gametest"
+version = "1.0.0"
+displayName = "Roguelike Boons Tests"
+description = '''Automated tests for Roguelike Boons. Never shipped.'''
+
+[[dependencies.roguelikeboons_gametest]]
+modId = "roguelikeboons"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

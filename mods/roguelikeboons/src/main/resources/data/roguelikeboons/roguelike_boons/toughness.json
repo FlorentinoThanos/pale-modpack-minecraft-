@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 3,
+  "icon": "minecraft:iron_chestplate",
+  "attribute": "minecraft:generic.armor",
+  "amount": 1,
+  "operation": "add_value"
+}

@@ -1,0 +1,8 @@
+{
+  "rarity": "common",
+  "max_level": 2,
+  "icon": "minecraft:feather",
+  "attribute": "minecraft:generic.safe_fall_distance",
+  "amount": 2,
+  "operation": "add_value"
+}
