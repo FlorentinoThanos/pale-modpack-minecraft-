@@ -85,7 +85,11 @@
   "boon.roguelikeboons.undying_soul": "Undying Soul",
   "boon.roguelikeboons.undying_soul.desc": "On death you lose nothing: items, experience and perks stay with you.",
   "boon.roguelikeboons.treasure_sense": "Treasure Sense",
-  "boon.roguelikeboons.treasure_sense.desc": "Unopened loot chests nearby glow through walls.",
+  "boon.roguelikeboons.treasure_sense.desc": "Press L (scan key): for 30 s unopened loot chests nearby glow through walls. Ready again 5 minutes later.",
   "boon.roguelikeboons.vein_miner": "Vein Miner",
-  "boon.roguelikeboons.vein_miner.desc": "Break an ore while sneaking (Shift) to mine the whole vein of that ore at once (up to 64 blocks). The tool wears for every block and stops short of breaking."
+  "boon.roguelikeboons.vein_miner.desc": "Break an ore while sneaking (Shift) to mine the whole vein of that ore at once (up to 64 blocks). The tool wears for every block and stops short of breaking.",
+  "key.roguelikeboons.treasure_sense": "Treasure Sense scan",
+  "message.roguelikeboons.treasure_sense.on": "Treasure Sense: %s s",
+  "message.roguelikeboons.treasure_sense.cooldown": "Treasure Sense is ready in %s s",
+  "message.roguelikeboons.treasure_sense.none": "You don't have Treasure Sense"
 }

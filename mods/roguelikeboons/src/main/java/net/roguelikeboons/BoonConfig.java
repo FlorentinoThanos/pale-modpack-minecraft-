@@ -12,6 +12,8 @@ public final class BoonConfig {
     private static final ModConfigSpec.BooleanValue BLOOD_MOON_SCHEDULE;
     private static final ModConfigSpec.IntValue BLOOD_MOON_EVERY_DAYS;
     private static final ModConfigSpec.IntValue BLOOD_MOON_REWARDS;
+    private static final ModConfigSpec.IntValue TREASURE_SENSE_SECONDS;
+    private static final ModConfigSpec.IntValue TREASURE_SENSE_COOLDOWN;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -48,6 +50,15 @@ public final class BoonConfig {
                 .comment("A player who survives a blood moon (is there when it starts or joins during it, and doesn't die before it",
                         "ends) gets a choice; only for this many blood moons. 0: no rewards.")
                 .defineInRange("rewards", 10, 0, 10000);
+        builder.pop();
+
+        builder.push("treasureSense");
+        TREASURE_SENSE_SECONDS = builder
+                .comment("Treasure Sense: how many seconds a scan (the scan key, L by default) shows loot chests through walls.")
+                .defineInRange("seconds", 30, 1, 3600);
+        TREASURE_SENSE_COOLDOWN = builder
+                .comment("Treasure Sense: seconds from one scan until the next can start (counted from the key press).")
+                .defineInRange("cooldown", 300, 0, 86400);
         builder.pop();
         SPEC = builder.build();
     }
@@ -87,5 +98,13 @@ public final class BoonConfig {
 
     public static int bloodMoonRewards() {
         return get(BLOOD_MOON_REWARDS);
+    }
+
+    public static int treasureSenseSeconds() {
+        return get(TREASURE_SENSE_SECONDS);
+    }
+
+    public static int treasureSenseCooldown() {
+        return get(TREASURE_SENSE_COOLDOWN);
     }
 }

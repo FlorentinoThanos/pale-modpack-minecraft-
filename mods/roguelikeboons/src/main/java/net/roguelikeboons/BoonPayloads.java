@@ -119,6 +119,17 @@ public final class BoonPayloads {
 
     public static java.util.function.Consumer<Chests> chestsHandler = chests -> {};
 
+    /** The client pressed the Treasure Sense key. */
+    public record Scan() implements CustomPacketPayload {
+        public static final Type<Scan> TYPE = new Type<>(RoguelikeBoons.id("treasure_scan"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Scan> STREAM_CODEC = StreamCodec.unit(new Scan());
+
+        @Override
+        public Type<Scan> type() {
+            return TYPE;
+        }
+    }
+
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1").optional();
         registrar.playToClient(Offer.TYPE, Offer.STREAM_CODEC, (payload, context) -> clientHandler.accept(payload));
@@ -127,6 +138,9 @@ public final class BoonPayloads {
         registrar.playToClient(Chests.TYPE, Chests.STREAM_CODEC, (payload, context) -> chestsHandler.accept(payload));
         registrar.playToServer(Travel.TYPE, Travel.STREAM_CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) BeaconPath.travel(player, payload.index());
+        });
+        registrar.playToServer(Scan.TYPE, Scan.STREAM_CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) TreasureSense.scan(player);
         });
         registrar.playToServer(Choose.TYPE, Choose.STREAM_CODEC, (payload, context) -> {
             ResourceLocation id = ResourceLocation.tryParse(payload.id());

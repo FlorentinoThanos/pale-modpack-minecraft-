@@ -14,6 +14,8 @@ import org.lwjgl.glfw.GLFW;
 /** Client side of the boons: keeps the waiting offer and opens {@link BoonScreen} when nothing else is on screen. */
 public final class BoonClient {
     public static final KeyMapping KEY = new KeyMapping("key.roguelikeboons.boons", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.roguelikeboons");
+    /** Treasure Sense scan; L by default (vanilla's Advancements key is L too: rebind one of them in Controls). */
+    public static final KeyMapping SCAN_KEY = new KeyMapping("key.roguelikeboons.treasure_sense", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_L, "key.categories.roguelikeboons");
 
     static List<BoonPayloads.Card> cards = List.of();
     static int more;
@@ -29,6 +31,7 @@ public final class BoonClient {
 
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(KEY);
+        event.register(SCAN_KEY);
     }
 
     private static void onOffer(BoonPayloads.Offer offer) {
@@ -52,6 +55,11 @@ public final class BoonClient {
                 minecraft.player.displayClientMessage(Component.translatable("message.roguelikeboons.boon.nothing"), true);
             } else {
                 openWhenFree = true;
+            }
+        }
+        while (SCAN_KEY.consumeClick()) {
+            if (minecraft.getConnection() != null && minecraft.getConnection().hasChannel(BoonPayloads.Scan.TYPE)) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BoonPayloads.Scan());
             }
         }
         if (openWhenFree && minecraft.screen == null && minecraft.getOverlay() == null) {

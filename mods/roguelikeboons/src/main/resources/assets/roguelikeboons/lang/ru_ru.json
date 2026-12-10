@@ -85,7 +85,11 @@
   "boon.roguelikeboons.undying_soul": "Бессмертная душа",
   "boon.roguelikeboons.undying_soul.desc": "После смерти ничего не теряешь: вещи, опыт и перки остаются при тебе.",
   "boon.roguelikeboons.treasure_sense": "Чутьё кладоискателя",
-  "boon.roguelikeboons.treasure_sense.desc": "Неоткрытые сундуки с добычей рядом подсвечиваются сквозь стены.",
+  "boon.roguelikeboons.treasure_sense.desc": "Нажми L: на 30 с неоткрытые сундуки с добычей рядом подсвечиваются сквозь стены. Снова можно через 5 минут.",
   "boon.roguelikeboons.vein_miner": "Жилокоп",
-  "boon.roguelikeboons.vein_miner.desc": "Ломай руду, присев (Shift): вся жила той же руды добывается разом (до 64 блоков). Инструмент изнашивается за каждый блок и не ломается до конца."
+  "boon.roguelikeboons.vein_miner.desc": "Ломай руду, присев (Shift): вся жила той же руды добывается разом (до 64 блоков). Инструмент изнашивается за каждый блок и не ломается до конца.",
+  "key.roguelikeboons.treasure_sense": "Чутьё кладоискателя (скан)",
+  "message.roguelikeboons.treasure_sense.on": "Чутьё кладоискателя: %s с",
+  "message.roguelikeboons.treasure_sense.cooldown": "Чутьё кладоискателя восстановится через %s с",
+  "message.roguelikeboons.treasure_sense.none": "У тебя нет Чутья кладоискателя"
 }

@@ -38,7 +38,8 @@ public final class TreasureSenseRenderer {
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || chests.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
-        // Lists come every two seconds while the perk is held; an old one (perk lost, other dimension) is dropped.
+        // Lists come every two seconds while a scan is on (an empty one ends it); an old one (lost packet, other
+        // dimension) is dropped.
         if (mc.level == null || Math.abs(mc.level.getGameTime() - received) > 100) {
             chests = List.of();
             return;
