@@ -1,0 +1,5 @@
+{
+  "rarity": "rare",
+  "icon": "minecraft:enchanted_book",
+  "loot_table": "roguelikeboons:boons/mending_book"
+}

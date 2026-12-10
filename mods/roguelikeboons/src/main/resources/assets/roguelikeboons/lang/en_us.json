@@ -48,7 +48,7 @@
   "boon.roguelikeboons.diamonds": "Diamonds",
   "boon.roguelikeboons.diamonds.desc": "3 diamonds.",
   "boon.roguelikeboons.insight_book": "Book of Insight",
-  "boon.roguelikeboons.insight_book.desc": "A random Insight I–III book.",
+  "boon.roguelikeboons.insight_book.desc": "An Insight III book.",
   "boon.roguelikeboons.enchanted_apple": "Enchanted Apple",
   "boon.roguelikeboons.enchanted_apple.desc": "An enchanted golden apple.",
   "boon.roguelikeboons.sharpness_book": "Sharpness X",
@@ -95,5 +95,7 @@
   "boon.roguelikeboons.quick_digestion": "Quick Digestion",
   "boon.roguelikeboons.quick_digestion.desc": "Saturation from food turns into health five times as fast, at any hunger level: any food heals almost at once.",
   "boon.roguelikeboons.endless_quiver": "Endless Quiver",
-  "boon.roguelikeboons.endless_quiver.desc": "A bow with Infinity doesn't use up tipped, spectral or modded arrows either: one poison arrow is enough."
+  "boon.roguelikeboons.endless_quiver.desc": "A bow with Infinity doesn't use up tipped, spectral or modded arrows either: one poison arrow is enough.",
+  "boon.roguelikeboons.mending_book": "Mending",
+  "boon.roguelikeboons.mending_book.desc": "An enchanted book: Mending."
 }

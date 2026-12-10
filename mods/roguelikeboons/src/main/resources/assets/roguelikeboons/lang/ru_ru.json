@@ -48,7 +48,7 @@
   "boon.roguelikeboons.diamonds": "Алмазы",
   "boon.roguelikeboons.diamonds.desc": "3 алмаза.",
   "boon.roguelikeboons.insight_book": "Книга «Озарение»",
-  "boon.roguelikeboons.insight_book.desc": "Случайная книга «Озарение» I–III.",
+  "boon.roguelikeboons.insight_book.desc": "Книга «Озарение» III.",
   "boon.roguelikeboons.enchanted_apple": "Зачарованное яблоко",
   "boon.roguelikeboons.enchanted_apple.desc": "Зачарованное золотое яблоко.",
   "boon.roguelikeboons.sharpness_book": "Острота X",
@@ -95,5 +95,7 @@
   "boon.roguelikeboons.quick_digestion": "Быстрое пищеварение",
   "boon.roguelikeboons.quick_digestion.desc": "Насыщение от еды превращается в здоровье в 5 раз быстрее и при любом голоде: любая еда лечит почти сразу.",
   "boon.roguelikeboons.endless_quiver": "Бесконечный колчан",
-  "boon.roguelikeboons.endless_quiver.desc": "Лук с Бесконечностью не тратит и стрелы с эффектами: зелья, спектральные и стрелы из модов. Хватит одной стрелы яда."
+  "boon.roguelikeboons.endless_quiver.desc": "Лук с Бесконечностью не тратит и стрелы с эффектами: зелья, спектральные и стрелы из модов. Хватит одной стрелы яда.",
+  "boon.roguelikeboons.mending_book": "Починка",
+  "boon.roguelikeboons.mending_book.desc": "Зачарованная книга «Починка»."
 }
