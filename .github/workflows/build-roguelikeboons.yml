@@ -27,9 +27,16 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build --no-daemon
       - name: Check mixin targets
         run: |
-          jar=$(find build ~/.gradle -name 'minecraft-*.jar' -o -name 'neoforge-*-merged.jar' -o -name '*minecraft*joined*.jar' 2>/dev/null | head -20)
-          echo "$jar"
-          for j in $jar; do javap -p -cp "$j" net.minecraft.world.item.ProjectileWeaponItem 2>/dev/null | grep useAmmo && break; done || true
+          mkdir -p dist
+          : > dist/mixin-check.txt
+          for j in $(find build -name '*.jar' 2>/dev/null); do
+            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/item/ProjectileWeaponItem.class'; then
+              echo "$j" >> dist/mixin-check.txt
+              javap -p -cp "$j" net.minecraft.world.item.ProjectileWeaponItem >> dist/mixin-check.txt
+              break
+            fi
+          done
+          cat dist/mixin-check.txt
       - uses: actions/upload-artifact@v4
         with:
           name: roguelikeboons-jar
@@ -40,5 +47,5 @@ jobs:
           mkdir -p dist && rm -f dist/*.jar && cp build/libs/*.jar dist/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
+          git add -f dist
           git diff --cached --quiet || (git commit -m "Built jar: $(ls dist)" && git push)
