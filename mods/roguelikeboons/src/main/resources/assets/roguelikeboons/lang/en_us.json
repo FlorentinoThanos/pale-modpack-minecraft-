@@ -91,5 +91,7 @@
   "key.roguelikeboons.treasure_sense": "Treasure Sense scan",
   "message.roguelikeboons.treasure_sense.on": "Treasure Sense: %s s",
   "message.roguelikeboons.treasure_sense.cooldown": "Treasure Sense is ready in %s s",
-  "message.roguelikeboons.treasure_sense.none": "You don't have Treasure Sense"
+  "message.roguelikeboons.treasure_sense.none": "You don't have Treasure Sense",
+  "boon.roguelikeboons.quick_digestion": "Quick Digestion",
+  "boon.roguelikeboons.quick_digestion.desc": "Saturation from food turns into health five times as fast, at any hunger level: any food heals almost at once."
 }

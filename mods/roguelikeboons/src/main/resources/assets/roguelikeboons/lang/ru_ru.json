@@ -91,5 +91,7 @@
   "key.roguelikeboons.treasure_sense": "Чутьё кладоискателя (скан)",
   "message.roguelikeboons.treasure_sense.on": "Чутьё кладоискателя: %s с",
   "message.roguelikeboons.treasure_sense.cooldown": "Чутьё кладоискателя восстановится через %s с",
-  "message.roguelikeboons.treasure_sense.none": "У тебя нет Чутья кладоискателя"
+  "message.roguelikeboons.treasure_sense.none": "У тебя нет Чутья кладоискателя",
+  "boon.roguelikeboons.quick_digestion": "Быстрое пищеварение",
+  "boon.roguelikeboons.quick_digestion.desc": "Насыщение от еды превращается в здоровье в 5 раз быстрее и при любом голоде: любая еда лечит почти сразу."
 }

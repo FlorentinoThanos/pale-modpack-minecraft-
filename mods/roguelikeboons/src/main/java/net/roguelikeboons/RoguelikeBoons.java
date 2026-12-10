@@ -44,6 +44,7 @@ public final class RoguelikeBoons {
         NeoForge.EVENT_BUS.addListener(BeaconPath::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(TreasureSense::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(TreasureSense::onLoggedOut);
+        NeoForge.EVENT_BUS.addListener(QuickDigestion::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, VeinMiner::onBreak);
         NeoForge.EVENT_BUS.addListener(Pocket::onPickup);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Pocket::onDrops);
