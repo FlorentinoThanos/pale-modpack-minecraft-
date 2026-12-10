@@ -23,3 +23,31 @@ public abstract class net.minecraft.world.item.ProjectileWeaponItem extends net.
   private static boolean lambda$static$0(net.minecraft.world.item.ItemStack);
   static {};
 }
+  public void hurtAndBreak(int, net.minecraft.server.level.ServerLevel, net.minecraft.server.level.ServerPlayer, java.util.function.Consumer<net.minecraft.world.item.Item>);
+  public void hurtAndBreak(int, net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, java.util.function.Consumer<net.minecraft.world.item.Item>);
+  public void hurtAndBreak(int, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.EquipmentSlot);
+  private static void lambda$hurtAndBreak$18(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item);
+Compiled from "FoodData.java"
+public class net.minecraft.world.food.FoodData {
+  private int foodLevel;
+  private float saturationLevel;
+  private float exhaustionLevel;
+  private int tickTimer;
+  private int lastFoodLevel;
+  public net.minecraft.world.food.FoodData();
+  private void add(int, float);
+  public void eat(int, float);
+  public void eat(net.minecraft.world.food.FoodProperties);
+  public void tick(net.minecraft.world.entity.player.Player);
+  public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  public int getFoodLevel();
+  public int getLastFoodLevel();
+  public boolean needsFood();
+  public void addExhaustion(float);
+  public float getExhaustionLevel();
+  public float getSaturationLevel();
+  public void setFoodLevel(int);
+  public void setSaturation(float);
+  public void setExhaustion(float);
+}
