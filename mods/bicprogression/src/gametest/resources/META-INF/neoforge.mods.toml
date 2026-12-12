@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "bicprogression_gametest"
+version = "1.0.0"
+displayName = "Born in Chaos Progression Tests"
+description = '''Automated tests for Born in Chaos Progression. Never shipped.'''
+
+[[dependencies.bicprogression_gametest]]
+modId = "bicprogression"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
